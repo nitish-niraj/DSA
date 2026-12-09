@@ -1,0 +1,988 @@
+  ADA CA2: Complete Revision Guide
+
+Theory, Algorithms, C++ Programs, Dry Runs and Viva Questions
+
+                              Analysis and Design of Algorithms
+
+                      Topics covered
+
+ 1. Prim’s Algorithm – Minimum Spanning Tree
+    2. Disjoint Set – Union-Find Data Structure
+
+3. Kruskal’s Algorithm – Minimum Spanning Tree
+      4. Dijkstra’s Algorithm – Shortest Paths
+
+How to use these notes: First learn the concept and the steps, then trace the small example, and
+finally practise writing the C++ program without looking. The programs use simple input/output and
+vertices numbered from 0 to n-1.
+
+Contents
+
+1 Graph Basics You Must Know                                     2
+
+1.1 Minimum Spanning Tree (MST) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+
+1.2 MST versus shortest path . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+
+2 Prim’s Algorithm – Minimum Spanning Tree                       2
+
+2.1 Definition and idea . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+
+2.2 Important terms used in the code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+
+2.3 Algorithm steps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2.4 Small dry run . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2.5 Diagram: how Prim grows the tree . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2.6 Complexity and limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2.7 C++ program . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2.8 Prim’s algorithm: quick viva questions . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+3 Disjoint Set – Union-Find                                      5
+
+3.1 Definition and purpose . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3.2 How the implementation works . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3.3 Algorithm steps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3.4 Small dry run . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3.5 Diagram: Disjoint Set before and after union . . . . . . . . . . . . . . . . . . . . . . . 5
+
+3.6 Complexity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3.7 C++ program . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+
+3.8 DSU: quick viva questions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+4 Kruskal’s Algorithm – Minimum Spanning Tree                    8
+
+4.1 Definition and idea . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4.2 Algorithm steps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4.3 Small dry run . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+4.4 Diagram: Kruskal’s edge choices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+ADA CA2 Revision Notes                      C++ Algorithms
+
+4.5 Complexity and relationship with DSU . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+4.6 C++ program . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+4.7 Kruskal: quick viva questions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+5 Dijkstra’s Algorithm – Shortest Paths     11
+
+5.1 Definition and idea . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+5.2 Important terms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+5.3 Algorithm steps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+5.4 Small dry run . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+5.5 Diagram: Dijkstra’s shortest-path result . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+5.6 Complexity and limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+5.7 C++ program . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+
+5.8 Dijkstra: quick viva questions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+6 Comparison of All Four Topics             14
+
+7 Common Exam Mistakes                      14
+
+8 Last-Minute Revision Sheet                14
+
+                                         2
+ADA CA2 Revision Notes     C++ Algorithms
+
+1 Graph Basics You Must Know
+
+A graph is a collection of vertices (also called nodes) and edges that connect pairs of vertices. A
+weighted graph assigns a number, called a weight, to each edge. The weight may represent distance,
+cost, time, or some other quantity.
+
+   • Vertex: A node in the graph.
+   • Edge: A connection between two vertices.
+   • Undirected graph: An edge works in both directions.
+   • Connected graph: Every vertex can be reached from every other vertex.
+   • Cycle: A path that returns to its starting vertex without repeating other vertices.
+   • Spanning tree: A connected, cycle-free selection of edges that includes every vertex.
+   • Greedy algorithm: An algorithm that makes the best-looking local choice at each step according
+
+       to a rule.
+
+1.1 Minimum Spanning Tree (MST)
+
+For a connected, weighted, undirected graph, a Minimum Spanning Tree is a spanning tree whose
+total edge weight is as small as possible.
+
+    Key facts:
+   • An MST contains all V vertices and exactly V − 1 edges.
+   • An MST has no cycles.
+   • A graph may have more than one MST if different edge choices produce the same minimum total
+
+       weight.
+   • Prim’s and Kruskal’s algorithms both find an MST, but they build it differently.
+   • If the graph is disconnected, there is no single spanning tree for the whole graph; a minimum
+
+       spanning forest can be formed instead.
+
+1.2 MST versus shortest path
+
+An MST minimises the total weight of the selected tree edges. A shortest-path algorithm
+minimises the distance from a chosen source to each destination. These are different goals: an MST
+does not necessarily give the shortest path between every pair of vertices.
+
+2 Prim’s Algorithm – Minimum Spanning Tree
+
+2.1 Definition and idea
+
+Prim’s algorithm is a greedy algorithm that builds an MST by growing one tree. It starts from a
+chosen vertex and repeatedly adds the lowest-weight edge that connects a vertex already in the tree to
+a vertex outside the tree.
+
+2.2 Important terms used in the code
+
+   • key[v]: The cheapest known edge weight that can connect vertex v to the current tree.
+   • parent[v]: The vertex from which v is connected in the MST.
+   • inMST[v]: true when the vertex has already been included in the MST.
+   • INT_MAX: A very large initial value, meaning no better edge has been found yet.
+
+                        3
+ADA CA2 Revision Notes                                    C++ Algorithms
+
+2.3 Algorithm steps
+
+   1. Set every key value to infinity, every parent to −1, and every inMST value to false.
+   2. Set the starting vertex’s key to 0.
+   3. Select the unvisited vertex with the smallest key.
+   4. Mark that vertex as included in the MST.
+   5. Check its neighbours. If an edge gives a cheaper connection to an unvisited neighbour, update
+
+       that neighbour’s key and parent.
+   6. Repeat until all vertices are considered.
+   7. Print each parent edge and add its weight to get the MST total.
+
+2.4 Small dry run
+
+Consider the edges: 0–1 with weight 2, 0–2 with weight 3, 1–2 with weight 1, and 1–3 with weight 4.
+Starting at vertex 0:
+
+   1. Include vertex 0. Its best connections are to 1 (weight 2) and 2 (weight 3).
+
+   2. Include vertex 1 next, because 2 < 3. The edge 1–2 has weight 1, which improves the connection
+       to vertex 2.
+
+   3. Include vertex 2 using edge 1–2 with weight 1.
+
+   4. Include vertex 3 using edge 1–3 with weight 4.
+The MST edges are 0–1, 1–2, and 1–3. Total weight = 2 + 1 + 4 = 7.
+
+2.5 Diagram: how Prim grows the tree
+
+The bold blue edges below show the MST from the dry-run example. Prim grows one connected tree,
+choosing a cheapest edge from the current tree to a vertex outside it.
+
+                              1           4  3
+
+                           2
+
+                        0              1
+
+                           3
+                                    2
+
+Blue edges: selected MST edges. Gray edge: not selected.
+
+2.6 Complexity and limitations
+
+The provided code uses an adjacency matrix and scans all vertices to find the smallest key. Its time
+complexity is O(V 2) and its graph storage is O(V 2). It is straightforward and suitable for small or
+dense graphs. Prim’s algorithm is normally used with connected, undirected, weighted graphs.
+
+2.7 C++ program
+
+Enter an adjacency matrix. Use 0 where there is no edge. This version assumes the graph is connected
+and uses non-zero values to represent edges.
+
+1 #include <iostream>
+2 #include <vector>
+3 #include <climits>
+4 using namespace std;
+
+5
+
+                              4
+ADA CA2 Revision Notes                                                   C++ Algorithms
+
+6 int main() {
+
+7     int n;
+
+8     cout << "Enter number of vertices: ";
+
+9     cin >> n;
+
+10
+
+11    vector<vector<int>> graph(n, vector<int>(n));
+
+12    cout << "Enter adjacency matrix (0 means no edge):\n";
+
+13    for (int i = 0; i < n; i++)
+
+14       for (int j = 0; j < n; j++)
+
+15              cin >> graph[i][j];
+
+16
+
+17    vector<int> key(n, INT_MAX), parent(n, -1);
+
+18    vector<bool> inMST(n, false);
+
+19    key[0] = 0;
+
+20
+
+21    for (int count = 0; count < n - 1; count++) {
+
+22       int u = -1;
+
+23       for (int v = 0; v < n; v++)
+
+24              if (!inMST[v] && (u == -1 || key[v] < key[u]))
+
+25                 u = v;
+
+26
+
+27       inMST[u] = true;
+
+28
+
+29       for (int v = 0; v < n; v++) {
+
+30              if (graph[u][v] != 0 && !inMST[v] &&
+
+31                 graph[u][v] < key[v]) {
+
+32                 key[v] = graph[u][v];
+
+33                 parent[v] = u;
+
+34              }
+
+35       }
+
+36    }
+
+37
+
+38    int totalWeight = 0;
+
+39    cout << "\nEdges in Minimum Spanning Tree:\n";
+
+40    for (int i = 1; i < n; i++) {
+
+41       if (parent[i] == -1) {
+
+42              cout << "Graph is disconnected; MST does not exist.\n";
+
+43              return 0;
+
+44       }
+
+45       cout << parent[i] << " - " << i << " : "
+
+46               << graph[i][parent[i]] << ’\n’;
+
+47       totalWeight += graph[i][parent[i]];
+
+48    }
+
+49    cout << "Total weight: " << totalWeight << ’\n’;
+
+50    return 0;
+
+51 }
+
+2.8 Prim’s algorithm: quick viva questions
+
+   1. What does Prim’s algorithm find? An MST of a weighted, undirected graph.
+   2. Why is it greedy? At each step it chooses the cheapest edge connecting the current tree to a
+
+       new vertex.
+   3. What does parent[] store? The predecessor of each vertex in the MST.
+   4. How many edges does an MST have? V − 1.
+   5. What is the time complexity of this code? O(V 2).
+
+                                                      5
+ADA CA2 Revision Notes     C++ Algorithms
+
+3 Disjoint Set – Union-Find
+
+3.1 Definition and purpose
+
+A Disjoint Set Union (DSU) data structure maintains a collection of separate, non-overlapping sets.
+It is also called Union-Find because its two main operations are find and union.
+
+   • Find: Returns the representative (root) of the set containing an element.
+   • Union: Combines the sets containing two elements.
+   • Connected check: Two elements are in the same set if their representatives are equal.
+    DSU is useful in Kruskal’s algorithm because it helps determine whether adding an edge would
+create a cycle.
+
+3.2 How the implementation works
+
+The code maintains two arrays:
+   • parent[x]: The parent of element x. A root is an element whose parent is itself.
+   • rankSet[x]: An approximate measure of the tree height, used to keep the structure shallow.
+    It uses two optimisations:
+   • Path compression: During findSet, nodes on the path are linked more directly to the root.
+   • Union by rank: The root of the shorter tree is attached below the root of the taller tree. If
+       ranks match, one root is attached below the other and its rank is increased.
+
+3.3 Algorithm steps
+
+Initialisation: Every element starts in its own set, so parent[i] = i.
+Find: Follow parent links until the root is reached, and compress the path on the way back.
+Union: Find both roots. If they are the same, do nothing. Otherwise, attach one root to the other
+using rank.
+
+3.4 Small dry run
+
+Initially, the sets are {0}, {1}, {2}, and {3}.
+   • Union(0,1) combines the first two sets: {0, 1}.
+   • Union(2,3) creates {2, 3}.
+   • A connectivity check for 0 and 1 returns Connected.
+   • A connectivity check for 0 and 3 returns Not connected.
+   • Union(1,3) combines all four into one set.
+
+3.5 Diagram: Disjoint Set before and after union
+
+Initially, each element is its own set. After Union(0,1) and Union(2,3), there are two separate
+components. The root labels can vary depending on the union order.
+
+                        6
+ADA CA2 Revision Notes                                               C++ Algorithms
+
+                                             Before unions
+
+                                    0            1     2          3
+
+                                    {0} {1} {2} {3}
+
+                                             After unions
+
+                                    0            1     2          3
+
+                                         {0, 1}           {2, 3}
+
+    In the actual DSU tree, arrows represent parent links. The representative (root) is what findSet(x)
+returns; path compression shortens the links after a find operation.
+
+3.6 Complexity
+
+With path compression and union by rank, each operation takes amortised O(α(V )) time, where α is
+the inverse Ackermann function. It grows so slowly that it is effectively constant for practical input
+sizes. The parent and rank arrays use O(V ) space.
+
+3.7 C++ program
+
+Enter operation 1 a b to union two sets, or 2 a b to check whether two elements are connected.
+Elements are numbered from 0 to n − 1.
+
+1 #include <iostream>
+
+2 #include <vector>
+
+3 using namespace std;
+
+4
+
+5 vector<int> parent, rankSet;
+
+6
+
+7 int findSet(int x) {
+
+8     if (parent[x] != x)
+
+9        parent[x] = findSet(parent[x]);
+
+10    return parent[x];
+
+11 }
+
+12
+
+13 void unionSets(int a, int b) {
+
+14    a = findSet(a);
+
+15    b = findSet(b);
+
+16
+
+17    if (a == b) return;
+
+18
+
+19    if (rankSet[a] < rankSet[b])
+
+20       parent[a] = b;
+
+21    else if (rankSet[a] > rankSet[b])
+
+22       parent[b] = a;
+
+23    else {
+
+24       parent[b] = a;
+
+25       rankSet[a]++;
+
+26    }
+
+27 }
+
+28
+
+29 int main() {
+
+30    int n, q;
+
+31    cout << "Enter number of elements: ";
+
+32    cin >> n;
+
+33
+
+34    parent.resize(n);
+
+35    rankSet.assign(n, 0);
+
+36    for (int i = 0; i < n; i++)
+
+37       parent[i] = i;
+
+38
+
+                                                    7
+ADA CA2 Revision Notes                                                C++ Algorithms
+
+39    cout << "Enter number of operations: ";
+40    cin >> q;
+41    cout << "Use 1 a b for Union, 2 a b to check if connected.\n";
+42
+43    while (q--) {
+44          int type, a, b;
+45          cin >> type >> a >> b;
+46
+47          if (type == 1) {
+48                unionSets(a, b);
+49                cout << "Union completed.\n";
+50
+51          } else if (type == 2) {
+52                if (findSet(a) == findSet(b))
+53                       cout << "Connected\n";
+54                else
+55                       cout << "Not connected\n";
+56
+57          }
+      }
+58 }  return 0;
+
+3.8 DSU: quick viva questions
+
+   1. What is DSU? A structure that maintains separate sets and supports union and find operations.
+   2. What is a representative? The root that identifies a set.
+   3. What is path compression? A method that makes future find operations faster by shortening
+
+       parent paths.
+   4. Why use union by rank? To prevent the parent trees from becoming unnecessarily tall.
+   5. Where is DSU used? Kruskal’s MST algorithm and dynamic connectivity problems.
+
+                        8
+ADA CA2 Revision Notes                          C++ Algorithms
+
+4 Kruskal’s Algorithm – Minimum Spanning Tree
+
+4.1 Definition and idea
+
+Kruskal’s algorithm is a greedy algorithm for finding an MST. It sorts all edges by increasing weight
+and considers them from cheapest to most expensive. It accepts an edge only if that edge connects two
+different components; otherwise, it would create a cycle and is skipped.
+
+4.2 Algorithm steps
+
+   1. Read all edges and their weights.
+   2. Sort edges in increasing order of weight.
+   3. Initialise DSU so every vertex is in its own set.
+   4. For each edge (u, v) in sorted order, check whether findSet(u) and findSet(v) differ.
+   5. If they differ, add the edge to the MST and union the two sets. If they are equal, skip the edge
+
+       because it would create a cycle.
+   6. Stop when V − 1 edges have been selected, or after all edges have been checked.
+
+4.3 Small dry run
+
+Use the edges 0–1 (weight 1), 1–2 (weight 2), 0–2 (weight 3), and 2–3 (weight 4).
+   • Sort: weights 1, 2, 3, 4.
+   • Add 0–1 (weight 1).
+   • Add 1–2 (weight 2).
+   • Skip 0–2 (weight 3), because 0 and 2 are already connected; adding it would create a cycle.
+   • Add 2–3 (weight 4).
+
+The MST total is 1 + 2 + 4 = 7, with V − 1 = 3 edges.
+
+4.4 Diagram: Kruskal’s edge choices
+
+Kruskal considers edges in increasing weight order. It accepts an edge if the endpoints are in different
+DSU sets and skips it if it would create a cycle.
+
+                                    1
+                           1
+
+                        0              2     3
+
+                           3              4
+
+                              2
+
+Accepted edges: weights 1, 2, and 4. Dashed edge of weight 3: skipped because it creates a cycle.
+
+4.5 Complexity and relationship with DSU
+
+Sorting takes O(E log E); the DSU checks are almost constant amortised time per operation. Therefore,
+the overall time complexity is O(E log E). The edge list and DSU arrays use O(E + V ) space. Kruskal
+is especially convenient when edges are provided as a list and is often a good choice for sparse graphs.
+
+                              9
+ADA CA2 Revision Notes                                            C++ Algorithms
+
+4.6 C++ program
+
+Enter the number of vertices and edges, followed by each edge as source destination weight.
+Vertices are numbered from 0 to n − 1.
+
+1 #include <iostream>
+
+2 #include <vector>
+
+3 #include <algorithm>
+
+4 using namespace std;
+
+5
+
+6 struct Edge {
+
+7     int u, v, weight;
+
+8 };
+
+9
+
+10 vector<int> parent, rankSet;
+
+11
+
+12 int findSet(int x) {
+
+13    if (parent[x] != x)
+
+14         parent[x] = findSet(parent[x]);
+
+15    return parent[x];
+
+16 }
+
+17
+
+18 void unionSets(int a, int b) {
+
+19    a = findSet(a);
+
+20    b = findSet(b);
+
+21
+
+22    if (a == b) return;
+
+23
+
+24    if (rankSet[a] < rankSet[b])
+
+25         parent[a] = b;
+
+26    else if (rankSet[a] > rankSet[b])
+
+27         parent[b] = a;
+
+28    else {
+
+29         parent[b] = a;
+
+30         rankSet[a]++;
+
+31    }
+
+32 }
+
+33
+
+34 int main() {
+
+35    int n, m;
+
+36    cout << "Enter number of vertices and edges: ";
+
+37    cin >> n >> m;
+
+38
+
+39    vector<Edge> edges(m);
+
+40    cout << "Enter each edge as: source destination weight\n";
+
+41    for (int i = 0; i < m; i++)
+
+42         cin >> edges[i].u >> edges[i].v >> edges[i].weight;
+
+43
+
+44    sort(edges.begin(), edges.end(), [](Edge a, Edge b) {
+
+45         return a.weight < b.weight;
+
+46    });
+
+47
+
+48    parent.resize(n);
+
+49    rankSet.assign(n, 0);
+
+50    for (int i = 0; i < n; i++)
+
+51         parent[i] = i;
+
+52
+
+53    int totalWeight = 0, usedEdges = 0;
+
+54    cout << "\nEdges in Minimum Spanning Tree:\n";
+
+55
+
+56    for (Edge e : edges) {
+
+57         if (findSet(e.u) != findSet(e.v)) {
+
+58               unionSets(e.u, e.v);
+
+59               cout << e.u << " - " << e.v << " : "
+
+60               << e.weight << ’\n’;
+
+61               totalWeight += e.weight;
+
+                                                       10
+ADA CA2 Revision Notes                                               C++ Algorithms
+
+62                usedEdges++;
+63          }
+64    }
+65
+66    if (usedEdges != n - 1)
+67          cout << "Graph is disconnected; MST does not exist.\n";
+68
+69    else
+70          cout << "Total weight: " << totalWeight << ’\n’;
+71
+      return 0;
+72 }
+
+4.7 Kruskal: quick viva questions
+
+   1. What is the first main step? Sort all edges by increasing weight.
+   2. How does Kruskal avoid cycles? It adds an edge only when its endpoints belong to different
+
+       DSU sets.
+   3. Why is DSU used? To efficiently test and merge connected components.
+   4. What is the time complexity? O(E log E), mainly due to sorting.
+   5. How is it different from Prim? Kruskal selects edges globally in sorted order; Prim grows
+
+       one tree from a starting vertex.
+
+                        11
+ADA CA2 Revision Notes                         C++ Algorithms
+
+5 Dijkstra’s Algorithm – Shortest Paths
+
+5.1 Definition and idea
+
+Dijkstra’s algorithm finds the shortest distance from one source vertex to every other reachable vertex
+in a weighted graph with non-negative edge weights. It repeatedly finalises the currently unvisited
+vertex with the smallest known distance and relaxes its outgoing edges.
+
+5.2 Important terms
+
+   • Source: The vertex from which distances are calculated.
+   • Distance array dist[]: Stores the best distance currently known from the source.
+   • Relaxation: For edge u → v with weight w, check whether dist[u] + w is smaller than dist[v].
+
+       If it is, update dist[v].
+   • Visited: Marks vertices whose shortest distance has been finalised.
+   • Unreachable: A vertex that cannot be reached from the source; its distance remains infinity.
+
+5.3 Algorithm steps
+
+   1. Set all distances to infinity and the source distance to 0.
+   2. Mark all vertices unvisited.
+   3. Select the unvisited vertex with the smallest distance.
+   4. If no reachable unvisited vertex remains, stop.
+   5. Mark the selected vertex visited.
+   6. Relax each edge from it: if a shorter distance is found, update the neighbour’s distance.
+   7. Repeat, then print the distances from the source.
+
+5.4 Small dry run
+
+Consider the undirected edges 0–1 (weight 4), 0–2 (weight 1), 2–1 (weight 2), and 1–3 (weight 1). Let
+the source be 0.
+
+   • Initially: d(0) = 0, and the other distances are infinity.
+   • From 0: set d(1) = 4 and d(2) = 1.
+   • Choose 2 next: improve d(1) to 1 + 2 = 3.
+   • Choose 1 next: set d(3) = 3 + 1 = 4.
+   • Final distances: d(0) = 0, d(1) = 3, d(2) = 1, d(3) = 4.
+
+5.5 Diagram: Dijkstra’s shortest-path result
+
+For the example graph, the shortest distances from source vertex 0 are shown in green. The orange
+edges form one shortest-path tree.
+
+                                      2
+
+                                       d=1
+
+                             1
+
+                          0        2
+
+                        d=0
+
+                             4  1           3
+
+                                d=3 1 d=4
+
+                                12
+ADA CA2 Revision Notes                                                   C++ Algorithms
+
+Orange edges: shortest-path tree. Gray edge: direct route is longer than the route through vertex 2.
+
+5.6 Complexity and limitations
+
+The supplied program stores the graph as an adjacency list, but it finds the minimum unvisited distance
+by scanning all vertices. Its time complexity is therefore O(V 2 + E), commonly written as O(V 2) for
+a simple graph. A priority queue implementation can achieve O((V + E) log V ) for a sparse graph.
+Dijkstra’s algorithm does not work correctly in general with negative edge weights; Bellman–Ford is a
+common alternative when negative weights must be supported.
+
+5.7 C++ program
+
+Enter each edge as source destination weight. The program adds each edge in both directions, so
+it treats the input graph as undirected. Use non-negative weights.
+
+1 #include <iostream>
+
+2 #include <vector>
+
+3 #include <climits>
+
+4 using namespace std;
+
+5
+
+6 int main() {
+
+7   int n, m;
+
+8   cout << "Enter number of vertices and edges: ";
+
+9   cin >> n >> m;
+
+10
+
+11  vector<vector<pair<int, int>>> graph(n);
+
+12  cout << "Enter each edge as: source destination weight\n";
+
+13  cout << "For an undirected graph, each edge is added both ways.\n";
+
+14
+
+15  for (int i = 0; i < m; i++) {
+
+16     int u, v, w;
+
+17     cin >> u >> v >> w;
+
+18     graph[u].push_back({v, w});
+
+19     graph[v].push_back({u, w});
+
+20  }
+
+21
+
+22  int source;
+
+23  cout << "Enter source vertex: ";
+
+24  cin >> source;
+
+25
+
+26  vector<int> dist(n, INT_MAX);
+
+27  vector<bool> visited(n, false);
+
+28  dist[source] = 0;
+
+29
+
+30  for (int count = 0; count < n; count++) {
+
+31     int u = -1;
+
+32     for (int i = 0; i < n; i++)
+
+33              if (!visited[i] && (u == -1 || dist[i] < dist[u]))
+
+34               u = i;
+
+35
+
+36     if (u == -1 || dist[u] == INT_MAX)
+
+37              break;
+
+38
+
+39     visited[u] = true;
+
+40
+
+41     for (auto edge : graph[u]) {
+
+42              int v = edge.first;
+
+43              int weight = edge.second;
+
+44              if (!visited[v] && dist[u] + weight < dist[v])
+
+45               dist[v] = dist[u] + weight;
+
+46     }
+
+47  }
+
+48
+
+49  cout << "\nShortest distances from vertex " << source << ":\n";
+
+                                               13
+ADA CA2 Revision Notes                                   C++ Algorithms
+
+50    for (int i = 0; i < n; i++) {
+51          cout << source << " to " << i << " = ";
+52          if (dist[i] == INT_MAX)
+53                cout << "Unreachable\n";
+54          else
+55                cout << dist[i] << ’\n’;
+56
+57    }
+58
+      return 0;
+59 }
+
+5.8 Dijkstra: quick viva questions
+
+   1. What does Dijkstra calculate? Shortest distances from one source to all reachable vertices.
+   2. What is relaxation? Updating a distance when a shorter route is found.
+   3. Can it handle negative weights? No, not reliably in general.
+   4. What is the source distance initially? Zero.
+   5. What does infinity mean? No path has been found yet.
+
+                                                     14
+ADA CA2 Revision Notes                                          C++ Algorithms
+
+6 Comparison of All Four Topics
+
+Topic                   Main purpose       Core choice /        Time complexity of
+Prim’s                  Build an MST       operation            this code
+                                                                O(V 2)
+Disjoint Set            Maintain separate  Cheapest edge
+Kruskal’s               sets               connecting the       Amortised O(α(V )) per
+                        Build an MST       tree to a new        operation
+Dijkstra’s                                 vertex               O(E log E)
+                        Single-source
+                        shortest paths     Find root; union     O(V 2 + E)
+                                           roots
+
+                                           Cheapest
+                                           remaining edge
+                                           that does not
+                                           create a cycle
+
+                                           Unvisited vertex
+                                           with smallest
+                                           tentative distance;
+                                           relax edges
+
+7 Common Exam Mistakes
+
+   • Do not confuse an MST with shortest paths. They solve different problems.
+   • An MST has V − 1 edges only when it spans all vertices in a connected graph.
+   • In Kruskal’s algorithm, sort edges in increasing weight order.
+   • In Kruskal’s algorithm, skip an edge if both endpoints already have the same DSU representative.
+   • In Prim’s algorithm, choose the cheapest edge that joins the current tree to a vertex outside it.
+   • In Dijkstra’s algorithm, initialise the source distance to 0 and all others to infinity.
+   • Dijkstra’s algorithm requires non-negative edge weights.
+   • These programs use zero-based vertex labels: 0, 1, . . . , n − 1.
+   • In the Prim program, a matrix entry of 0 means no edge, so that representation cannot distinguish
+
+       a real zero-weight edge from no edge.
+
+8 Last-Minute Revision Sheet
+
+   • Prim: Start at a vertex, grow one tree, keep the cheapest connection to each outside vertex.
+   • DSU: find identifies a set; union merges two sets. Path compression and union by rank improve
+
+       performance.
+   • Kruskal: Sort edges, accept an edge only if it does not make a cycle; use DSU to check.
+   • Dijkstra: Start from a source, repeatedly choose the nearest unvisited vertex, and relax its
+
+       edges. No negative weights.
+   • MST edge count: V − 1.
+   • Prim code complexity: O(V 2).
+   • Kruskal code complexity: O(E log E).
+   • DSU complexity: Amortised O(α(V )) per operation with both optimisations.
+
+                                                                 15
+ADA CA2 Revision Notes      C++ Algorithms
+
+• Dijkstra code complexity: O(V 2 + E) because it scans vertices to choose the next one.
+
+                        16
+

@@ -1,0 +1,978 @@
+VIVA / ORAL EXAMINATION PREPARATION
+
+Design & Analysis of Algorithms
+
+Unit III — Dynamic Programming
+Unit IV — Branch and Bound & Pattern Matching
+
+Topics covered: General Method of DP · Chained Matrix Multiplication · Optimal Storage on Tapes · All-Pairs Shortest Paths ·
+Optimal Binary Search Trees · General Method of Branch and Bound · 0/1 Knapsack · Brute Force, KMP & Boyer Moore
+Pattern Matching · Huffman Coding and Data Compression.
+Format: question, then a direct answer you can speak in 30–60 seconds. Formulas, dry runs and one-line justifications are
+included so you can answer follow-up questions.
+
+  How to use this sheet
+
+Read the question out loud, then answer in three parts: (1) definition, (2) the recurrence or rule, (3) complexity or
+an example. Examiners award marks for the recurrence and the complexity, so never stop at the definition.
+Questions numbered Q1–Q46 belong to Unit III; Q47–Q86 belong to Unit IV. The last two pages are a rapid-fire
+list and a formula sheet for the final 10 minutes before you enter.
+
+Index
+
+Unit III — Dynamic Programming                  Unit IV — Branch and Bound & Pattern Matching
+A. General Method — Q1–Q10                      F. Branch and Bound — General Method — Q47–Q56
+B. Chained Matrix Multiplication — Q11–Q20      G. 0/1 Knapsack using Branch and Bound — Q57–Q65
+C. Optimal Storage on Tapes — Q21–Q27           H. Pattern Matching: Brute Force, KMP, Boyer Moore —
+D. All-Pairs Shortest Paths — Q28–Q38           Q66–Q77
+E. Optimal Binary Search Trees — Q39–Q46        I. Huffman Coding and Data Compression — Q78–Q86
+                                                J. Rapid-fire one-liners & formula sheet
+
+The 12 questions most likely to be asked first
+
+# Question                   Answer in one line                                                                 Q ref.
+1 What is dynamic            Solve each overlapping subproblem once, store it in a table, reuse it.             Q1
+
+     programming?            Optimal substructure + overlapping subproblems.                                    Q2
+2 Two properties needed for
+                             Greedy commits to one choice; DP examines all choices via a recurrence.            Q5
+     DP?                     m[i][j] = mink(m[i][k]+m[k+1][j]+pi-1pkpj) , O(n³).                                Q14
+3 DP vs greedy?              Sort lengths increasingly (SJF) → minimum mean retrieval time, O(n log n).         Q23
+4 Matrix chain recurrence?   Ak[i][j] = min(Ak-1[i][j], Ak-1[i][k]+Ak-1[k][j]) , k outermost.                   Q29
+5 Optimal storage on tapes?  The cost is expected comparisons, so probable keys must be higher up.              Q39
+6 Floyd recurrence?          B&B is for optimisation and prunes using bounds; backtracking only rejects         Q48
+7 Why OBST is not balanced?  infeasible states.
+8 B&B vs backtracking?       Profit so far + fractional (greedy) profit of the remaining capacity.              Q59
+                             The text pointer never moves backwards; the failure function reuses matched        Q71
+9 Knapsack bound in B&B?     prefixes.
+10 Why is KMP O(n+m)?        Bad character (last occurrence) + good suffix (re-align matched suffix), take the  Q72
+                             larger shift.
+11 Boyer Moore heuristics?   Two smallest frequencies are always siblings at maximum depth (exchange            Q83
+                             argument).
+12 Why Huffman is optimal?
+UNIT III
+
+Dynamic Programming
+
+A. General Method of Dynamic Programming
+
+Q1 What is dynamic programming?
+       Dynamic programming (DP) is an algorithm design technique for optimisation problems in which the
+       problem is broken into overlapping subproblems, each subproblem is solved only once, its result is stored
+       in a table, and the stored results are reused to build the answer for bigger subproblems. It turns an
+       exponential-time recursive solution into a polynomial-time one by trading memory for time.
+
+Q2 When can we apply dynamic programming? What two properties are required?
+
+Optimal substructure — an optimal solution of the problem contains optimal solutions of its subproblems
+(the principle of optimality).
+Overlapping subproblems — the same subproblems are solved again and again in a plain recursive
+(divide-and-conquer) solution, so caching them helps.
+Also required in practice: the subproblems are independent of each other and there is a clear ordering so
+that the table can be filled bottom-up.
+
+Q3 State the principle of optimality (Bellman's principle).
+       "Whatever the initial state and the initial decision may be, the remaining decisions must constitute an
+       optimal policy with regard to the state resulting from the first decision."
+       In one sentence: an optimal solution contains optimal solutions to its subproblems, therefore we may
+       write the answer as a recurrence over smaller answers.
+
+Q4 Difference between divide and conquer and dynamic programming?
+
+Divide and Conquer                       Dynamic Programming
+
+Subproblems are disjoint / independent.  Subproblems overlap (same subproblem reached by many paths).
+
+No storing of results; recursion only.   Results stored in a table (memoisation or tabulation).
+
+Top-down natural.                        Usually bottom-up (top-down is memoisation).
+
+Example: merge sort, quick sort, binary search. Example: matrix chain, Floyd-Warshall, 0/1 knapsack, OBST.
+
+Q5 Difference between dynamic programming and greedy method?
+
+       Greedy: takes the best choice available now and never reconsiders; makes one pass; fast (O(n log n)) but not
+       always optimal (e.g. 0/1 knapsack).
+       DP: considers all choices at each step through a recurrence, guarantees the optimum if the problem has
+       optimal substructure; slower (O(n·M), O(n³)) and needs a table.
+       Both rely on optimal substructure; only DP tolerates overlapping subproblems, and only DP can "undo" a
+       wrong-looking choice.
+
+Q6 What is memoisation? How does it differ from tabulation?
+       Memoisation = top-down recursion plus a cache: write the recursive formula unchanged, but before
+       computing, check the table. Tabulation = bottom-up: decide the table's dimensions and filling order, solve
+       the smallest subproblems first, then grow. Memoisation solves only the subproblems actually needed,
+       tabulation has no recursion overhead and is easier to analyse and to space-optimise.
+Q7 What are the steps of developing a DP algorithm?
+
+1. Prove/show that the problem has optimal substructure and characterise an optimal solution.
+2. Define the state (what do the table indices mean?).
+3. Write the recurrence relation with correct base cases.
+4. Choose the table size and the filling order (usually by increasing subproblem size).
+5. Compute the answer and reconstruct the solution (usually from an extra decision/root table).
+6. State time and space complexity.
+
+Q8 Why does DP use extra memory? Is that a disadvantage?
+       Because it stores every distinct subproblem answer. It is a space cost, but it converts an exponential number
+       of function calls into a constant number of table lookups. Often space can be reduced (rolling arrays): matrix
+       chain needs only the previous two diagonals in some formulations, Floyd needs no extra matrix (in-place),
+       0/1 knapsack can be done with two rows dp[i-1][*] and dp[i][*] .
+
+Q9 Why is it called "dynamic programming"? Who gave it?
+       Named by Richard Bellman (1950s). "Programming" here means planning (as in linear programming), not
+       writing code; "dynamic" because the decision tables were built in stages. He chose a word that would sound
+       impressive to a research funder.
+
+Q10 Which problems in this unit use DP and what is the complexity of each?
+
+Problem                     Table (state)              Time Space
+
+Chained matrix multiplication m[i][j] , 1 ≤ i ≤ j ≤ n  O(n³) O(n²)
+
+All-pairs shortest paths (Floyd) Ak[i][j] , k = 0..n   O(n³) O(n²)
+
+Optimal binary search tree  c[i][j] , w[i][j] , r[i][j] O(n³) O(n²)
+
+0/1 knapsack (for comparison) V[i][w]                  O(nM) O(nM)
+
+(Optimal storage on tapes looks like it belongs here but is solved by a greedy sort — see section C.)
+
+B. Chained (Matrix Chain) Multiplication
+
+Q11 State the chained matrix multiplication problem.
+       Given a chain of n matrices A1A2…An where Ai has dimension pi-1 × pi, find a fully parenthesised order of
+       multiplication that minimises the total number of scalar multiplications. Matrix multiplication is associative,
+       so any parenthesisation gives the same answer — but at very different costs.
+
+Q12 Why does the order of multiplication matter? Give an example.
+       Because multiplying an a×b matrix by a b×c matrix costs a·b·c scalar multiplications. Take A1 = 10×20, A2 =
+       20×5, A3 = 5×15:
+
+Order     Cost                                         Total
+(A1A2)A3  10·20·5 = 1000, then 10·5·15 = 750           1750
+A1(A2A3)  20·5·15 = 1500, then 10·20·15 = 3000         4500
+
+Same matrices, same result, but 1750 vs 4500 — a factor of 2.6. That is why we optimise the order.
+
+Q13 How many different ways can we parenthesise a chain of n matrices?
+       The number of full parenthesations is the Catalan number C(n-1) = (1/n)·C(2n-2, n-1), which is about 4n /
+       n1.5 — exponential. For n = 10 it is already 4862, for n = 20 over 1.7 billion. Exhaustive search is therefore
+       impossible, which motivates DP.
+Q14 Define the DP state and the recurrence for matrix chain multiplication.
+       Let m[i][j] = minimum number of scalar multiplications needed to compute the product Ai…Aj.
+
+m[i][i] = 0                      (one matrix: nothing to multiply)
+
+m[i][j] = min { m[i][k] + m[k+1][j] + p[i-1] * p[k] * p[j] } for i <= k < j
+
+k is the split point: we first compute the left part Ai…Ak, then the right part Ak+1…Aj, then multiply those two
+results, which are of size pi-1×pk and pk×pj.
+
+Q15 In what order is the m table filled and why?
+       By increasing chain length L = j - i + 1: first all chains of length 2, then 3, … up to n. Reason: to compute a
+       chain of length L we need answers for smaller chains, which are already on earlier diagonals. Filling row-wise
+       from i = 1 would read cells that are still empty. Only the upper triangle (i ≤ j) is used.
+
+Q16 What are the time and space complexities of matrix chain multiplication?
+
+Time O(n³) — there are about n²/2 table entries and each entry tries up to n split points.
+Space O(n²) for m and s tables (two n×n matrices).
+Input size is only the n+1 dimensions, so this is pseudo-polynomial in the description size — a classic
+remark examiners like.
+At least Ω(n²) is needed, because the answer depends on all O(n²) subproblems.
+
+Q17 How do you reconstruct the optimal parenthesisation?
+       Keep a second table s[i][j] = the k that gave the minimum. Starting from s[1][n] , print a bracket, recurse
+       on (1, k) and (k+1, n), and print the closing bracket. Because the table is small and already computed,
+       reconstruction is O(n).
+
+Q18 Write the C++ code for matrix chain multiplication.
+
+int matrixChain(vector<int> &p) // A_i has size p[i-1] x p[i]
+
+{
+
+   int n = p.size() - 1;         // number of matrices
+
+   vector<vector<int>> m(n + 1, vector<int>(n + 1, 0));
+
+   vector<vector<int>> s(n + 1, vector<int>(n + 1, 0));
+
+   for (int L = 2; L <= n; L++)                          // chain length
+
+   for (int i = 1; i <= n - L + 1; i++) { // start
+
+             int j = i + L - 1;                          // end
+
+             m[i][j] = INT_MAX;
+
+             for (int k = i; k < j; k++) {               // try every split
+
+                int q = m[i][k] + m[k+1][j] + p[i-1] * p[k] * p[j];
+
+                if (q < m[i][j]) { m[i][j] = q; s[i][j] = k; }
+
+             }
+
+   }
+
+   return m[1][n];  // minimum number of scalar multiplications
+
+}
+Q19 Dry run: p = (10, 20, 5, 15). Find the optimum.
+
+Chain    Computation                                  m[i][ j]  k
+
+m[1][2]  10·20·5                                      1000      1
+
+m[2][3]  20·5·15                                      1500      2
+
+m[1][3]  k=1: 0+1500+10·20·15=4500                    1750      2
+         k=2: 1000+0+10·5·15=1750
+
+Minimum = 1750 by splitting at k = 2, i.e. (A1A2)A3.
+
+Q20 Why can't we solve matrix chain multiplication by a greedy rule (e.g. always multiply the cheapest
+       adjacent pair first)?
+       Because a locally cheap multiplication changes the dimensions for the next step, and the consequence may
+       be a much more expensive product later; there is no greedy-choice property. The choice must be made with
+       knowledge of the future cost, which is exactly what the recurrence m[i][k] + m[k+1][j] + p[i-1]p[k]p[j]
+       provides. Greedy can be arbitrarily bad on constructed examples.
+
+           Viva tip: If asked only for the recurrence, write it and immediately say "the table is filled by increasing chain
+           length, time O(n³), space O(n²)" — the examiner usually stops there.
+
+  C. Optimal Storage on Tapes
+
+ Q21 State the optimal storage on tapes problem.
+        We have n programs (files/records) of lengths l1, l2, …, ln to be stored on a single tape. Programs are
+        retrieved one after another in the stored order, and retrieving a program means reading the tape from the
+        beginning up to the end of that program. We must decide the order of storage so that the mean retrieval
+        time (MRT) is minimum.
+
+ Q22 Write the mean retrieval time formula.
+        If programs are stored in the order i1, i2, …, in, then the retrieval time of the program at position r is the sum
+        of the lengths of all programs up to it:
+
+             t_r = l[i_1] + l[i_2] + ... + l[i_r]
+
+             MRT = (1/n) * SUM over r = 1..n of t_r
+
+             Equivalently: MRT = (1/n) * SUM over r of (n - r + 1) * l[i_r]
+
+The second form shows why the ordering matters: the program stored first is counted n times, the last one only
+once.
+
+ Q23 What is the optimal order and why?
+        Store the programs in non-decreasing (increasing) order of length — the shortest job first (SJF / SPT) rule.
+        In the formula MRT = (1/n)·SUM (n-r+1)·l[i_r] the multipliers n, n-1, …, 1 are decreasing, so by the
+        rearrangement inequality we must multiply the smallest length by the largest multiplier. Hence increasing
+        order of length is optimal.
+Q24 Prove the correctness of the greedy order (exchange argument).
+       Suppose an optimal schedule has two neighbouring programs a then b with la > lb. Let S be the sum of the
+       lengths stored before them. Then:
+
+            cost before swap: (S + la) + (S + la + lb) = 2S + 2la + lb
+            cost after swap: (S + lb) + (S + lb + la) = 2S + 2lb + la
+            difference = la - lb > 0
+
+Swapping strictly reduces the total, contradicting optimality. Therefore no such inversion exists in an optimal order,
+i.e. the lengths are non-decreasing. Both the total and the mean decrease together, so MRT is minimised by the
+same order.
+
+Q25 Example: lengths 5, 10, 3 on one tape. Find the optimal MRT.
+       Sorted order: 3, 5, 10.
+
+Order            Retrieval times  Total       MRT
+3, 5, 10 (best)  3, 8, 18         29          29/3 = 9.67
+
+5, 10, 3         5, 15, 28        48          16.00
+
+10, 5, 3         10, 15, 18       43          14.33
+
+Checking all 6 permutations confirms that 3, 5, 10 gives the minimum.
+
+Q26 What is the complexity? Is any DP table needed?
+       The only real work is sorting: O(n log n), then an O(n) prefix-sum pass. Space O(1) extra (or O(n) if the order
+       must be stored). No DP table is needed — the problem has the greedy-choice property, so it is solved by a
+       greedy algorithm, not by DP, even though the syllabus groups it with DP.
+
+Q27 What if there are k > 1 tapes? Does the same greedy rule work?
+       No. With several tapes, programs on different tapes are read in parallel, so total time is governed by the
+       heaviest tape; simple sorting fails. The 2-tape case can be solved by DP over subsets (distribute the longest
+       remaining program to the lighter tape among the optimal partitions), and for general k the problem is NP-
+       hard (it contains multiprocessor makespan scheduling). This is why the standard syllabus result is only for a
+       single tape.
+
+D. All-Pairs Shortest Paths (Floyd–Warshall)
+
+Q28 State the all-pairs shortest path problem.
+       Given a weighted directed graph G = (V, E) with n vertices and a weight matrix W[i][j] (edge weight, 0 on
+       the diagonal, ∞ if no edge), find the length of the shortest path between every ordered pair of vertices —
+       i.e. produce the matrix D[i][j] containing all n² distances.
+
+Q29 Explain the Floyd–Warshall DP formulation and its recurrence.
+       Define Ak[i][j] = length of the shortest path from i to j that uses only vertices from the set {1, 2, …, k} as
+       intermediate vertices.
+
+A^0[i][j] = W[i][j]                   (no intermediate vertex allowed)
+
+A^k[i][j] = min( A^(k-1)[i][j],                              <-- do not use vertex k
+                            A^(k-1)[i][k] + A^(k-1)[k][j] )  <-- go i .. k .. j
+
+After all n stages, An is the answer. The matrix can be updated in place: at stage k, row k and column k already
+contain the stage-k values, so overwriting Ak-1 is safe.
+Q30 Write the algorithm.
+
+void floyd(vector<vector<int>> &d) // d[i][j] = weight, INF if no edge, 0 if i == j
+
+{
+
+        int n = d.size();
+
+        for (int k = 0; k < n; k++)              // k = allowed intermediate vertex
+
+        for (int i = 0; i < n; i++)
+
+                for (int j = 0; j < n; j++)
+
+                     if (d[i][k] + d[k][j] < d[i][j])         // relaxation
+
+                          d[i][j] = d[i][k] + d[k][j];
+
+}
+
+Note the loop order: k must be outermost. If k were the inner loop the DP stages would be computed in the
+wrong order and the distances would be wrong — a favourite viva question.
+
+Q31 What is the complexity and why is it acceptable?
+       Three nested loops over n vertices ⇒ O(n³) time, and O(n²) space for one matrix. The input itself is O(n²)
+       and the output is n² numbers, so the algorithm is optimal up to constants for dense graphs.
+
+Q32 Does Floyd–Warshall work with negative edge weights? With negative cycles?
+       Negative edges: yes — at every stage all candidate paths are examined, not just the locally cheapest ones
+       (unlike Dijkstra). Negative cycles: no — if a reachable negative cycle exists, the shortest path is undefined
+       (−∞) and the matrix keeps decreasing, so the algorithm silently returns garbage. Detect it as in Q33.
+
+Q33 How do you detect a negative cycle after running Floyd?
+       Check the diagonal: if d[i][i] < 0 for any i, there is a negative cycle through i. Without negative cycles the
+       diagonal stays 0, because the shortest path from i to i is the empty path of length 0.
+
+Q34 Why is this a DP algorithm and not a greedy one like Dijkstra?
+       Dijkstra fixes a vertex as "final" using a locally minimum tentative distance (a greedy choice) and never
+       reconsiders it — that breaks as soon as a negative edge appears later. Floyd never commits: it builds Ak
+       from Ak-1 by considering both options (use vertex k or not) at every stage, which is exactly the DP way of
+       exploring all decisions. Its optimal substructure: a shortest i→j path through k consists of a shortest i→k
+       path and a shortest k→j path.
+
+Q35 What is Warshall's algorithm? How does it differ from Floyd's?
+       Warshall's algorithm computes the transitive closure: a boolean matrix reach[i][j] = "is there a path
+       from i to j?". Same triple loop, but OR / AND replace min / + :
+
+            reach[i][j] = reach[i][j] || (reach[i][k] && reach[k][j]);
+
+Floyd is the same DP over the arithmetic semiring (min, +), giving distances instead of just reachability. Both are
+O(n³).
+
+Q36 Compare Floyd–Warshall with running Dijkstra n times, and with Bellman–Ford.
+
+Method                     Time                         Negative      Remark
+                                                        edges
+
+Floyd–Warshall             O(n³), tiny constant         Yes (no neg.  Best for dense graphs / small n; all pairs
+                                                        cycle)        at once
+
+Dijkstra from every        O(n³) with array, O(n·E·log n) No          Better on sparse graphs with non-
+vertex                     with heap                                  negative weights
+
+Bellman–Ford from every O(n·V·E) = O(n⁴) on dense       Yes           Used when negative edges exist but
+                                                                      graph is sparse
+vertex                     graphs
+Q37 Dry run on a small graph. Edges: 1→2 = 3, 1→3 = 8, 2→3 = 2, 3→4 = 1, 2→4 = 10.
+       Track one entry, d[1][4] :
+
+Stage  d[1][4]  Reason
+A0     ∞        no direct edge
+A2     13       1→2→4 = 3 + 10
+A3     6        min(13, d[1][3] + d[3][4]) = min(13, 5 + 1)
+A4     6        vertex 4 as intermediate gives nothing new
+
+Similarly d[1][3] = 5 and d[2][4] = 3. Final answer rows: (0, 3, 5, 6), (∞, 0, 2, 3), (∞, ∞, 0, 1), (∞, ∞, ∞, 0).
+
+           Viva tip: you rarely need full arithmetic. Say "stage k allows vertex k as an intermediate and relaxes every pair
+           once" and show one entry changing. That is what the examiner checks.
+
+Q38 How do you reconstruct the actual path, not just its length?
+       Keep via[i][j] (a.k.a. next[i][j] ); whenever d[i][k] + d[k][j] < d[i][j] set via[i][j] = k . Then
+       path(i, j) = path(i, k) + path(k, j), recursively, until a direct edge remains. Extra space O(n²).
+
+ E. Optimal Binary Search Trees
+
+Q39 What is an optimal binary search tree (OBST)?
+       Given n keys k1 < … < kn with successful-search probabilities p1…pn and n+1 dummy (failure) keys d0…dn
+       with probabilities q0…qn, build the BST that minimises the expected number of comparisons over all
+       searches. The result is usually not a height-balanced tree: keys searched often must be near the root.
+
+Q40 Write the cost of a binary search tree.
+       With the root at depth 0, a successful search for a key at depth d costs d+1 comparisons, while an
+       unsuccessful search ends at a dummy node (NULL leaf) at some depth d' and costs d' comparisons:
+
+            cost(T) = SUM over real keys k p_k * (depth(k) + 1)
+                         + SUM over dummy keys d q_d * (depth(d))
+
+Since all probabilities sum to 1, this is the expected number of comparisons, and it is what we minimise.
+Convention note (say this if pressed): some textbooks (Horowitz & Sahni) also count the final comparison with
+the NULL node for an unsuccessful search, i.e. q_d*(depth(d)+1) . Both conventions differ only by the constant SUM
+q_d , so they give the same optimal tree; the second one is the reason the recurrence has the base case c[i][i-1]
+= q[i-1] and adds w[i][j] at every level.
+
+Q41 Give the DP recurrence for OBST.
+       Let c[i][j] = minimum expected cost of a tree holding keys ki…kj (dummies di-1…dj) and w[i][j] = sum
+       of all those probabilities.
+
+w[i][j] = w[i][j-1] + p_j + q_j  (compute weights incrementally, O(1) each)
+
+c[i][j] = min over i <= r <= j { c[i][r-1] + c[r+1][j] } + w[i][j]
+
+c[i][i-1] = q[i-1]  (empty tree = one dummy key)
+w[i][i-1] = q[i-1]
+
+The term + w[i][j] is added because making r the root pushes every key in the range one level deeper, so all
+their probabilities are paid once more. r[i][j] stores the winning root.
+Q42 What is the table size, the filling order and the complexity?
+       Three (n+1)×(n+1) tables ( c , w , r ) ⇒ space O(n²). Fill by increasing number of keys (1 key, then 2 keys,
+       …) since c[i][j] depends only on shorter ranges. Each entry tries every root r ⇒ time O(n³), reduced to
+       O(n²) by Knuth's optimisation (Q44).
+
+Q43 Example: keys A, B, C with p = 0.4, 0.5, 0.1 (all q = 0). Find the optimal tree.
+       Try every root:
+
+Root  Cost                   Total
+A     0.4·1 + 0.5·2 + 0.1·3  1.7
+B     0.5·1 + 0.4·2 + 0.1·2  1.5
+C     0.1·1 + 0.4·2 + 0.5·3  2.4
+
+Optimal: root B, left child A, right child C → expected cost 1.5. (This tree happens to be balanced only because 0.5
+is the middle probability. With p = 0.7, 0.2, 0.1 the best tree is the skewed chain A→B→C with cost 1.4, while the
+balanced tree costs 1.6 — good counter-example to quote.)
+
+Q44 What is Knuth's optimisation for OBST?
+       Knuth proved the optimal roots are monotone: r[i][j-1] <= r[i][j] <= r[i+1][j] . So the inner loop
+       need not try all j-i+1 roots — only that interval. Total work becomes O(n²) time (space still O(n²)).
+
+Q45 Why are dummy keys needed at all?
+       A BST with n keys has n+1 empty subtrees, one between each pair of consecutive keys and one at each end.
+       Every unsuccessful search ends in one of them, and those searches cost real comparisons. Their probabilities
+       qi restrict how deep the empty positions may be, so ignoring them can give a suboptimal tree. They also
+       give the base case c[i][i-1] = q[i-1] .
+
+Q46 Why is DP applicable to OBST? State the optimal substructure.
+       If r is the root of an optimal tree for keys i..j, then its left subtree must be an optimal BST for i..r-1 and its
+       right subtree an optimal BST for r+1..j; otherwise replacing a subtree with a cheaper one would give a
+       cheaper overall tree — contradiction. Also, since the keys are sorted, every subtree covers a contiguous
+       range of keys, which is exactly why the two-index state c[i][j] is sufficient.
+
+Common mistake: answering "we build a balanced tree". The point is that the tree is probability-biased; the
+objective is expected search cost, not height.
+UNIT IV
+
+Branch and Bound & Pattern Matching
+
+F. Branch and Bound — General Method
+
+Q47 What is branch and bound?
+       Branch and bound (B&B) is a systematic state-space search technique for solving combinatorial
+       optimisation problems. The solution space is organised as a state space tree: branching generates the
+       children (the next decisions) and bounding computes an optimistic value for each node; if that value cannot
+       beat the best solution found so far, the whole subtree is discarded (pruned). In the best case this avoids
+       exploring most of an exponential tree.
+
+Q48 Difference between backtracking and branch and bound?
+
+Backtracking                                         Branch and Bound
+Solves decision / feasibility problems ("is there a  Solves optimisation problems ("what is the best solution?").
+solution?").
+Depth-first (LIFO) only.                             DFS (LIFO), BFS (FIFO) or best-first / least-cost (LC).
+Prunes only infeasible nodes.                        Prunes infeasible nodes and nodes whose bound cannot beat
+                                                     the current best.
+No cost function needed.                             Needs a bounding function for every node.
+Example: n-queens, graph colouring.                  Example: 0/1 knapsack, TSP, job scheduling.
+
+Both build and traverse a state space tree; B&B asks "how good can this subtree be?" while backtracking only asks
+"is this subtree still valid?".
+
+Q49 What is a bounding function? What properties must it have?
+       A bounding function ub(x) assigns an optimistic estimate of the best objective value reachable in the
+       subtree rooted at node x. For a maximisation problem it must be an upper bound, i.e. ub(x) >= true best
+       value in subtree(x) ; for minimisation a lower bound. It must be cheap to compute (usually a greedy or
+       fractional relaxation) and must never underestimate for maximisation — otherwise a good solution could
+       be pruned and the answer would be wrong.
+
+Q50 How is the pruning decision written?
+       For maximisation, with best = value of the best complete solution found so far:
+
+if (ub(x) <= best)  kill node x (and its whole subtree) // cannot improve
+if (ub(x) > best)   keep x as a "live node" and expand it
+
+For minimisation the inequality reverses: kill when lb(x) >= best . B&B terminates when no live node is left, or (in
+the LC version) when the best live node's bound is not better than the best solution already found — then that
+solution is optimal.
+
+Q51 What is the cost function used by least-cost branch and bound?
+       Each node gets an estimate ĉ(x) = g(x) + ĝ(x) , where g(x) is the cost already spent to reach x and ĝ(x)
+       is a lower bound on the extra cost needed from x to a complete solution. Live nodes are kept in a min-heap
+       on ĉ and the node with the smallest estimate is expanded next. Because ĝ is a lower bound, LC search
+       expands the most promising node first — it behaves like an "intelligent" Dijkstra over the state space.
+Q52 Name the three search strategies of B&B and compare them.
+
+Strategy          Data structure Order         Good for
+
+FIFO (BFS-like)   Queue        Level by level  Reaching a good solution early, simple; needs lots of
+                                               memory
+
+LIFO (DFS-like)   Stack        Deepest first   Low memory; finds a solution quickly
+
+LC / LCBB (best-  Min-heap on  Most promising  Fewest nodes expanded; best pruning; more memory &
+first)            ĉ(x)         first           bookkeeping
+
+All three give the same optimal answer — they differ only in how many nodes they expand.
+
+Q53 Explain state space tree terminology.
+
+State space tree: tree of all partial/complete solutions; root = no decision taken, level i = decision about
+item/variable i.
+Live node: generated but its children not yet generated.
+E-node (expansion node): the live node currently being expanded.
+Dead node: killed — either infeasible or its bound cannot improve the best solution.
+Answer / solution node: a complete feasible solution (a leaf of interest).
+
+Q54 Why is branch and bound still exponential in the worst case?
+       Because if the bounding function is weak (bounds close to the true values everywhere), almost no node can
+       be pruned and the whole tree of O(2n) (or n!) nodes is generated. B&B is an exact but heuristic-guided
+       method: it saves work in practice, it does not change the theoretical worst case. A good bound plus a good
+       initial incumbent (from a greedy solution) is what makes it fast.
+
+Q55 What does "reduction" mean in B&B (cost matrix reduction)?
+       In the TSP version, the cost matrix is "reduced" by subtracting the minimum of every row and then every
+       column; the sum of the subtracted values is a lower bound on any tour. Each node's matrix is reduced again,
+       and the accumulated reduction values give the bound ĉ(x) . This is the classic reduced cost matrix
+       technique of Little et al. (not needed for knapsack but commonly asked as the "general method" example).
+
+Q56 Which problems are solved by branch and bound?
+       0/1 knapsack, travelling salesperson, job sequencing with deadlines, assignment problem, integer linear
+       programming, graph colouring (optimisation version), set covering, facility location. Anything with a
+       combinatorial state space tree and a computable optimistic bound.
+
+ G. 0/1 Knapsack Problem using Branch and Bound
+
+Q57 State the 0/1 knapsack problem. Why can't greedy solve it?
+       Given n items with weights wi and profits pi and a knapsack of capacity M, choose a subset maximising total
+       profit subject to total weight ≤ M. Each item is taken fully or not at all. Greedy by profit/weight ratio solves
+       the fractional version optimally, but for 0/1 it can fail: with w = (10, 20, 30), p = (60, 100, 120), M = 50,
+       greedy takes item 1 then item 2 (profit 160, weight 30) and cannot take item 3; the optimum is items 2 + 3 =
+       220. Hence we need B&B (or DP).
+Q58 Describe the state space tree for 0/1 knapsack.
+       Level i of the tree decides item i:
+
+Left child = include item i → update profit p = p + p_i and weight w = w + w_i .
+Right child = exclude item i → profit and weight unchanged.
+A node is infeasible (dead) when w + w_i > M ; a leaf at level n+1 is a complete solution.
+
+Items are sorted in decreasing order of pi/wi first, so that the greedy bound is tight early and pruning starts high
+in the tree.
+
+Q59 How is the upper bound (bounding function) computed?
+       Use the fractional knapsack relaxation: fill the remaining capacity greedily with the next items by
+       decreasing ratio, allowing a fraction of the first item that does not fit.
+
+ub(x) = profit_so_far + fraction_of_next_item_taken_greedily
+
+      = p + (M - w) * (p_{i+1} / w_{i+1})            // only when item i+1 does not fit
+
+Because fractions are allowed, this value is always ≥ the best 0/1 solution in that subtree, so it is a valid optimistic
+bound. (If everything remaining fits, ub = sum of all remaining profits.)
+
+Q60 Give the pruning rules.
+
+Feasibility prune: if w + w_i > M , the "include" child is killed (cannot fit).
+Bound prune: if ub(x) <= best , the whole subtree at x is killed, since no completion can beat the best
+solution found so far.
+Update incumbent: whenever a feasible complete solution (leaf) has profit > best , set best to it — a
+better incumbent prunes more.
+With LCBB, use a max-heap on ub so the most promising node is expanded first.
+
+Q61 Dry run: w = (2, 3, 4, 5), p = (3, 4, 5, 6), M = 5.
+       Ratios are 1.5, 1.33, 1.25, 1.2 — already sorted in decreasing order.
+
+Node           p, w ub                     Action
+root           0, 0 3 + 2·(4/3) = 5.67     expand
+
+1 = include item1 3, 2 3 + 3·(4/3) = 7     expand (best bound)
+
+1.1 include 2  7, 5 7 (capacity full)      solution 7, best = 7
+
+1.2 exclude 2  3, 2 3 + 3·(5/4) = 6.75 6.75 < 7 → prune
+
+2 = exclude item1 0, 0 4 + 2·(5/4) = 6.5 6.5 < 7 → prune
+
+Optimum = 7 with items 1 and 2; only 5 nodes were generated instead of 2⁴ = 16.
+
+Q62 Why sort the items by p/w ratio before searching?
+       Two reasons: (1) the fractional bound becomes tight quickly because the greedy part of the bound takes
+       the most profitable items first, so bounds are high and pruning is effective near the root; (2) the first DFS
+       path reaches a near-optimal incumbent early, which immediately kills many other subtrees. Sorting costs
+       O(n log n) but usually removes more than that from the search.
+
+Q63 Complexity of the knapsack branch and bound.
+       Worst case O(2n) nodes, because the state space tree is a binary tree of depth n; each node costs O(n) for
+       the bound, giving O(n·2n) in the worst case. In practice the number of expanded nodes is far smaller. Space
+       is O(n) for DFS/LIFO, but can be O(2n) for FIFO or LC search because live nodes are stored.
+Q64 Compare the B&B solution of 0/1 knapsack with the DP solution.
+
+Branch and Bound                                   Dynamic Programming
+Time is output-dependent; O(2n) worst case.        O(nM) always — independent of instance difficulty.
+
+Space O(n) (DFS) or O(2n).                         Space O(nM) (two rows with rolling array).
+
+No dependence on M; good when profits are arbitrary/real. Pseudo-polynomial: useless if M is huge (e.g. 10⁹).
+
+An exact method, but no "solve all sub-capacities" work. Simple, always same time, easy to code.
+
+Q65 Which search strategy is normally used for knapsack B&B and why?
+       Least-cost (LCBB) with a max-heap on the bound (or plain DFS when memory is limited). LCBB expands
+       the node with the largest ub first, so it reaches a good solution quickly and the incumbent is high — this
+       maximises pruning. DFS/LIFO is used in exams and in low-memory implementations because it needs only
+       O(n) space, and it is easy to trace by hand.
+
+ H. Pattern Matching: Brute Force, Knuth–Morris–Pratt, Boyer Moore
+
+Q66 What is the pattern matching problem? Where is it used?
+       Given a text T[0..n-1] and a pattern P[0..m-1] (usually m << n), report every index s such that T[s..s+m-1] =
+       P (or just the first one). Applications: search in editors and grep , DNA/protein sequence matching, intrusion
+       detection and antivirus signatures, plagiarism detection, spam filters, web search, plagiarism and compiler
+       token matching.
+
+Q67 Describe the brute force (naive) algorithm and its complexity.
+       Place the pattern at s = 0, 1, …, n-m; at each position compare characters left-to-right until a mismatch or a
+       full match.
+
+            for (int s = 0; s + m <= n; s++) {
+                  int i = 0;
+                  while (i < m && T[s + i] == P[i]) i++;
+                  if (i == m) printf("match at %d\n", s);
+
+            }
+
+Worst case O((n-m+1)·m) = O(n·m), best case O(n) (first character usually fails), no preprocessing, no extra
+memory. Worst case example: T = "aaaaaaaaab", P = "aaab" — every alignment matches 3 characters then fails.
+
+Q68 What is the main idea of KMP, and why is it faster than brute force?
+       Brute force forgets everything on a mismatch and shifts by 1, then re-compares characters it has already
+       seen match. KMP remembers how much of the pattern matched: when a mismatch occurs after q matched
+       characters, the last q text characters are known, so we can shift the pattern to the longest proper prefix of
+       the pattern that is also a suffix of those q characters, and continue comparing without ever moving the
+       text pointer backwards. Preprocessing makes the total time O(n+m).
+
+Q69 Define the failure function (LPS / prefix function). Compute it for "ababaca".
+       π[i] = length of the longest proper prefix of P[0..i] that is also a suffix of P[0..i]. ("Proper" = shorter than
+       the whole thing; π[0] = 0 always.)
+
+i     0  1                  2  3             4  5  6
+
+P[i]  a  b                  a  b             a  c  a
+
+π[i]  0  0                  1  2             3  0  1
+
+Why: at i=4 the prefix "aba" equals the suffix "aba" → 3. At i=5 the character 'c' matches nothing, so we fall back
+through π until 0. At i=6 the single 'a' matches → 1.
+Q70 Write the KMP code (preprocessing + search).
+
+// Step 1: build the failure function, O(m)
+
+vector<int> buildLPS(const string &P) {
+
+   int m = P.size();
+
+   vector<int> lps(m, 0);
+
+   int len = 0;                          // length of the previous longest prefix-suffix
+
+   for (int i = 1; i < m; ) {
+
+      if (P[i] == P[len])                lps[i++] = ++len; // extend the border
+
+      else if (len != 0)                 len = lps[len - 1]; // fall back, do not move i
+
+      else                               lps[i++] = 0;     // no border at all
+
+   }
+
+   return lps;
+
+}
+
+// Step 2: search, O(n) -- note: i never decreases
+
+vector<int> kmpSearch(const string &T, const string &P) {
+
+   vector<int> pos; int n = T.size(), m = P.size();
+
+   if (m == 0 || m > n) return pos;
+
+   vector<int> lps = buildLPS(P);
+
+   int i = 0, j = 0;                     // i -> text, j -> pattern
+
+   while (i < n) {
+
+      if (T[i] == P[j]) { i++; j++; }
+
+      if (j == m) { pos.push_back(i - j); j = lps[j - 1]; } // match found, shift
+
+      else if (i < n && T[i] != P[j]) {
+
+            if (j != 0) j = lps[j - 1];           // reuse what already matched
+
+            else      i++;                        // nothing matched, move text
+
+      }
+
+   }
+
+   return pos;
+
+}
+
+ Q71 Prove/argue that KMP is O(n + m).
+        In the search loop, i is incremented at most n times and is never decremented, so the total number of
+        iterations is O(n); every j = lps[j-1] step moves j strictly down, and j can only be raised by matching,
+        so the total fallback work is also amortised O(n). The preprocessing loop behaves the same way on the
+        pattern, so it is O(m). Total O(n + m), space O(m) for the table.
+
+ Q72 Explain the Boyer Moore algorithm and its two heuristics.
+        Boyer Moore compares the pattern with the text from right to left (last character first). At a mismatch it
+        slides the pattern using the larger of two rules:
+
+        Bad character rule: let the mismatching text character be c at pattern index i. If c occurs in the pattern at
+        index k < i, shift so that occurrence aligns with the text character (shift = i - k); if c does not occur at all, shift
+        past it (shift = i + 1).
+        Good suffix rule: the matched suffix before the mismatch is already known to appear in the text, so shift so
+        that the same suffix occurs again earlier in the pattern, or, if it cannot, shift so that the longest prefix of the
+        pattern aligns with a suffix of the matched part.
+
+Take the maximum of the two shifts.
+Q73 Build the bad character table for the pattern "EXAMPLE" and use it once.
+       Store the last index of each character ( last[c] = -1 if absent):
+
+E  X                  A  M                  P  L
+
+6  1                  2  3                  4  5
+
+In "HERE IS A SIMPLE EXAMPLE" the first alignment at index 0 mismatches at pattern index 6 ('E' vs 'S'). last['S']
+= -1 → shift = i - last[c] = 6 - (-1) = 7. The pattern jumps 7 places at once, skipping the whole word "HERE IS" —
+that is the power of the bad character rule.
+
+Q74 Explain the good suffix rule with an example.
+       If the last L characters matched and the character before them failed, we look for an earlier occurrence of
+       that same length-L substring inside the pattern. Pattern "ANPANMAN", mismatch after matching "AN": the
+       suffix "AN" occurs earlier at index 0, so the pattern can slide to align that occurrence. If no such occurrence
+       exists, we align the longest prefix of the pattern that is a suffix of the matched part (a border, exactly the
+       KMP idea). The good suffix rule is essential because the bad character rule can shift by only 1 in some cases
+       (e.g. pattern "AAAA..."), and the good suffix rule then shifts much further.
+
+Q75 Complexity of Boyer Moore.
+       Preprocessing O(m + σ) where σ is the alphabet size (256 for the bad character table, O(m) for the good
+       suffix table). Searching: best case O(n/m) (the pattern is checked once per m characters), worst case
+       O(n·m) for the plain version, and O(n) with Galil's rule / the full strong-good-suffix version. On English text it
+       is usually the fastest of the three because most alignments fail on the very last character.
+
+Q76 Compare the three pattern matching algorithms in a table.
+
+Comparison direction  Brute force           KMP                      Boyer Moore
+Preprocessing         Left → right          Left → right             Right → left
+Search time           None                  O(m) failure function    O(m+σ) two tables
+Total                 O(n·m)                O(n)                     O(n/m) best, O(n·m) worst
+Extra space           O(n·m)                O(n+m)                   O(n·m) worst, sublinear in practice
+Text pointer moves    O(1)                  O(m)                     O(m+σ)
+back?                 Yes                   No                       Yes (per alignment)
+Best use
+                      Short patterns, tiny  Guaranteed linear time,  Long pattern, large alphabet (editors,
+                      texts                 streams                  grep)
+
+Q77 Is pattern matching a dynamic programming problem? Where does "overlap" appear?
+       Strictly, no — brute force, KMP and Boyer Moore are preprocessing / automaton techniques, not DP. But
+       the idea of reusing information about overlapping prefixes and suffixes (the failure function and the good-
+       suffix table) is the same spirit as DP: never redo work whose answer is already known. Real DP appears in
+       pattern matching for approximate (fuzzy) matching and regular-expression matching — the edit-distance
+       table, O(n·m).
+
+ I. Huffman Coding and Data Compression
+
+Q78 What is Huffman coding?
+       A greedy, lossless data-compression technique that assigns variable-length binary codes to characters:
+       frequent characters get short codes, rare characters get long codes. The codes are read from a binary tree
+       built bottom-up by repeatedly merging the two lowest-frequency nodes. It is optimal among all prefix codes
+       — it gives the minimum expected code length.
+Q79 What is a prefix code and why is it required?
+       A code in which no codeword is a prefix of another codeword (e.g. {0, 10, 11} is fine; {0, 01} is not, since 0
+       is a prefix of 01). It is required so that decoding is unambiguous without separators: the decoder walks the
+       tree until it reaches a leaf and can never be confused about where a code ends. This is what makes variable-
+       length compression practical.
+
+Q80 Give the Huffman algorithm step by step.
+
+1. Create one leaf node for each character with its frequency; insert all into a min-heap.
+2. While more than one node remains: remove the two nodes of smallest frequency, create a new internal
+node with those two as children and frequency = sum, put it back into the heap.
+3. The last remaining node is the root of the Huffman tree.
+4. Assign 0 to every left edge and 1 to every right edge; the code of a character is the path from root to its
+leaf.
+
+Q81 What data structure is used and what is the complexity?
+       A min-heap (priority queue). There are n-1 merges, each doing two extractions and one insertion → O(log
+       n) each → total O(n log n). Building the heap is O(n). Space O(n). (Using a sorted array instead of a heap
+       gives O(n²) — a good point to mention.)
+
+Q82 Worked example. Frequencies a=45, b=13, c=12, d=16, e=9, f=5. Build the code.
+
+merge f(5) + e(9)    = 14   nodes: a45 b13 c12 d16 (14)
+merge c(12) + b(13)  = 25   nodes: a45 d16 (14) (25)
+merge (14) + d(16)   = 30   nodes: a45 (25) (30)
+merge (25) + (30)    = 55   nodes: a45 (55)
+merge a(45) + (55)   = 100  root
+
+char  a  b           c      d    e                      f
+freq                                                    5
+code  45 13          12     16   9                      1100
+bits                                                    4
+      0  101         100    111  1101
+
+      1  3           3      3    4
+
+Average length = 0.45·1 + 0.13·3 + 0.12·3 + 0.16·3 + 0.09·4 + 0.05·4 = 2.24 bits/char, versus 3 bits with fixed-
+length coding → about 25% saving, and versus 8-bit ASCII → about 72% saving.
+
+Q83 Why is Huffman coding optimal?
+       Two greedy facts, proved by exchange arguments:
+
+In an optimal tree the two symbols with the smallest frequencies are siblings at maximum depth. Proof:
+swap them with the deepest siblings — the weighted path length never increases.
+Merging those two symbols into one "super symbol" of combined frequency leaves the rest of the problem
+unchanged, and any solution to the smaller problem can be expanded into a solution of the original with
+the same cost.
+
+Therefore the greedy merge is safe at every step, and by induction on n the produced tree is optimal.
+
+Q84 How much compression do we get? What is the relation to entropy?
+       Expected length with fixed k-symbol alphabet is ⌈log₂k⌉ bits (3 bits for 6 letters); Huffman gives L = Σ pi·li.
+       Shannon's source coding theorem: H ≤ L < H + 1, where H = -Σ pilog₂pi is the entropy. So Huffman is within
+       1 bit of the theoretical limit; the saving is 1 - L/(fixed length) . Compression ratio = original size /
+       compressed size.
+Q85 How is a Huffman-coded file decoded?
+       The decoder walks the same tree bit by bit from the root: 0 → go left, 1 → go right; when a leaf is reached,
+       output that character and return to the root. No code needs a terminator because the code is prefix-free.
+       The tree (or the code table) must be stored with the compressed data, since it depends on the file's
+       frequencies — this overhead is part of the compression cost.
+
+Q86 Huffman: DP or greedy? And what are the limits of Huffman compression?
+       Greedy — it makes a locally optimal merge (the two smallest frequencies) and, thanks to the exchange-
+       argument proof, that choice is globally optimal; there is no table and no overlapping subproblem, so it
+       needs no DP. Limits: it is lossless only and assumes a fixed symbol distribution (needs two passes: one to
+       count, one to encode); it cannot be better than 1 bit per symbol on average; it does not exploit context or
+       repeated substrings (LZ77/LZW, used in ZIP, do), and adaptive Huffman is needed for streaming data. Lossy
+       compression (JPEG, MP3) gives much higher ratios where exact recovery is not required.
+
+           Viva tip: the two algorithms people confuse with Huffman's tree are the optimal merge pattern (same min-
+           heap merging, cost = weighted external path length) and the OBST (DP, not greedy). Say clearly: "Huffman =
+           greedy merges, OBST = DP with probabilities."
+
+ J. Rapid-fire one-liners and formula sheet
+
+J1 Twenty answers you can give in one breath
+
+       Optimal substructure = optimal solution uses optimal subsolutions.
+       Overlapping subproblems = recursion re-solves the same states; DP caches them.
+       Principle of optimality is Bellman's; it is the licence to write a recurrence.
+       Catalan number counts parenthesations of a matrix chain; 2n counts knapsack subsets.
+       Matrix chain: m[i][ j] = mink(m[i][k] + m[k+1][ j] + pi-1pkpj), O(n³).
+       Optimal storage on tapes = sort lengths increasingly (SJF), greedy, O(n log n).
+       Floyd: Ak[i][ j] = min(Ak-1[i][ j], Ak-1[i][k] + Ak-1[k][ j]), O(n³), in place.
+       Negative cycle → some d[i][i] < 0 after Floyd.
+       Warshall = Floyd with OR/AND, gives transitive closure.
+       OBST: c[i][ j] = minr(c[i][r-1] + c[r+1][ j]) + w[i][ j], c[i][i-1] = qi-1.
+       Knuth's optimisation for OBST restricts the root to [r[i][ j-1], r[i+1][ j]], giving O(n²).
+       Branch and bound = state space tree + bounding function + pruning; for optimisation, not just feasibility.
+       Backtracking prunes infeasible only; B&B also prunes "cannot beat best".
+       LCBB = least cost branch and bound, uses a priority queue on ĉ(x) = g(x) + ĝ(x).
+       Knapsack bound = profit so far + fractional (greedy) value of the remaining capacity.
+       Brute force O(nm); KMP O(n+m); Boyer Moore best O(n/m), worst O(nm).
+       Failure function = longest proper prefix that is also a suffix; used to shift without moving i.
+       Bad character rule shift = i - last[c] (at least 1); good suffix rule aligns the matched suffix again.
+       Huffman = greedy min-heap merging of the two smallest frequencies, prefix code, O(n log n).
+       Entropy bound: H ≤ L < H + 1. Prefix-free ⇒ unique decodability.
+J2 Formula sheet (copy this onto your rough sheet)
+
+           MATRIX CHAIN
+              m[i][i] = 0
+              m[i][j] = min_{i<=k sort l increasingly
+              O(n log n)
+
+FLOYD-WARSHALL
+   A^0[i][j] = W[i][j]
+   A^k[i][j] = min( A^{k-1}[i][j], A^{k-1}[i][k] + A^{k-1}[k][j] )
+   k outermost loop, O(n^3) time, O(n^2) space, negative cycle if d[i][i] < 0
+
+OBST
+   w[i][j] = w[i][j-1] + p_j + q_j
+   c[i][j] = min_{i<=r<=j} { c[i][r-1] + c[r+1][j] } + w[i][j]
+   c[i][i-1] = q[i-1], c[i][i] = p_i + 2*q[i-1] + 2*q[i] (one key, one dummy on each side)
+   O(n^3) time (O(n^2) with Knuth), O(n^2) space
+
+BRANCH AND BOUND (0/1 KNAPSACK)
+
+sort by p_i / w_i decreasing
+
+node = (level i, profit p, weight w)
+
+include child: if w + w_i <= M
+
+ub = p + (M - w) * (p_{i+1} / w_{i+1})                 % fractional relaxation
+
+prune if ub <= best ; update best at every leaf ; worst O(2^n)
+
+PATTERN MATCHING
+
+brute force : O(n*m)
+
+KMP  : preprocessing O(m), search O(n), total O(n+m)
+
+Boyer Moore : preprocessing O(m + sigma), best O(n/m), worst O(n*m)
+
+HUFFMAN
+   repeat n-1 times: merge the two smallest frequency nodes (min-heap)
+   O(n log n) time, O(n) space, prefix-free codes
+   average length L = SUM p_i * l_i, H <= L < H + 1
+
+ J3 Ten questions an examiner asks when the answer above was too short
+
+        "Draw the table" — for matrix chain, Floyd or OBST: draw the n×n grid and fill two diagonals by hand. This is
+        the most common request.
+        "What if the pattern is longer than the text?" → return immediately, no comparison.
+        "What if two items have the same ratio?" → any tie order is fine, but keep it fixed for repeatability.
+        "Why not use binary search for pattern matching?" → binary search needs sorted/orderable data; text is not
+        sorted, the pattern is not an element.
+        "Can Floyd detect which vertices are in the negative cycle?" → run Floyd from a virtual source with 0-weight
+        edges to all vertices; vertices with d[i][i] < 0 are affected.
+        "Is KMP's failure function the same as the good suffix table?" → same idea (borders), different table: KMP
+        stores prefix-suffix lengths for prefixes; Boyer Moore stores shifts for suffixes.
+        "Why is Huffman not good for already-compressed data?" → the byte distribution is nearly uniform, so all
+        codes become ~8 bits and no saving is possible.
+        "What is the difference between best case and average case for Boyer Moore?" → best O(n/m), average on
+        natural text close to that; worst O(nm) on adversarial inputs like all 'a's.
+        "Which is better, DP or B&B for knapsack?" → DP if M is small, B&B if n is small but M is huge.
+        "Can you write the code?" → answer with the loop structure and the recurrence line; three lines of C++ are
+        enough to show you know it.
+
+Prepared for the DA&A viva, Unit III & Unit IV. All complexities are stated in the standard notation expected in the textbook (Horowitz &
+Sahni / Cormen et al.). Good luck — answer with structure: definition, recurrence, complexity, example.
+

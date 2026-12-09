@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Viva Preparation - Unit III &amp; Unit IV</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 10.3pt; line-height: 1.45; color: #1b1b1b; margin: 0;
+  }
+  /* ---------- cover ---------- */
+  .cover {
+    background: #12304d; color: #ffffff; padding: 18px 20px 15px 20px;
+    border-radius: 6px; margin-bottom: 12px;
+  }
+  .cover .kicker { font-size: 9pt; letter-spacing: 2.5px; color: #9fc3e0; text-transform: uppercase; }
+  .cover h1 { font-size: 23pt; margin: 5px 0 3px 0; line-height: 1.1; color: #fff; }
+  .cover .sub { font-size: 11.5pt; color: #d6e6f2; margin: 0 0 12px 0; }
+  .cover .meta { font-size: 9pt; color: #bcd4e6; border-top: 1px solid #35618c; padding-top: 9px; }
+  /* ---------- headings ---------- */
+  h2.unit {
+    page-break-before: always; background: #12304d; color: #fff;
+    font-size: 15pt; padding: 8px 12px; border-radius: 4px; margin: 0 0 4px 0;
+  }
+  h2.unit .u-small { font-size: 9.5pt; font-weight: normal; color: #a8c8e2; display: block; letter-spacing: 1px; }
+  h3.sec {
+    font-size: 11.5pt; color: #12304d; margin: 16px 0 8px 0;
+    border-left: 5px solid #e8a33d; padding: 3px 0 3px 9px; background: #f2f6fa;
+    border-radius: 0 3px 3px 0; break-after: avoid; break-inside: avoid;
+    page-break-after: avoid; page-break-inside: avoid;
+  }
+  /* ---------- Q & A blocks ---------- */
+  .qa { margin: 0 0 9px 0; break-inside: avoid; }
+  .q {
+    font-weight: 600; color: #12304d; font-size: 10.4pt;
+    padding-left: 38px; position: relative; margin: 0 0 3px 0;
+  }
+  .q .num {
+    position: absolute; left: 0; top: 0; background: #12304d; color: #fff;
+    font-size: 8pt; font-weight: 700; padding: 1px 5px; border-radius: 9px;
+    min-width: 26px; text-align: center;
+  }
+  .a { padding-left: 38px; margin: 0; }
+  .a p { margin: 0 0 4px 0; }
+  .a ul { margin: 2px 0 4px 0; padding-left: 16px; }
+  .a li { margin: 0 0 2px 0; }
+  b, strong { color: #0d2438; }
+  .tip {
+    border-left: 4px solid #4c9a6a; background: #f0f8f3; padding: 6px 10px;
+    margin: 6px 0 10px 38px; font-size: 9.6pt; border-radius: 0 3px 3px 0;
+    break-inside: avoid;
+  }
+  .tip b { color: #2c6b48; }
+  .warn {
+    border-left: 4px solid #c0573b; background: #fdf2ee; padding: 6px 10px;
+    margin: 6px 0 10px 38px; font-size: 9.6pt; border-radius: 0 3px 3px 0;
+    break-inside: avoid;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace; font-size: 9.2pt;
+    background: #eef1f4; padding: 0 3px; border-radius: 2px; color: #1a3a55;
+  }
+  pre {
+    font-family: "Consolas", "Courier New", monospace; font-size: 8.7pt;
+    background: #f5f7f9; border: 1px solid #dde3e9; border-left: 4px solid #12304d;
+    padding: 7px 10px; border-radius: 0 4px 4px 0; margin: 5px 0 8px 38px;
+    line-height: 1.35; white-space: pre-wrap; break-inside: avoid;
+  }
+  table {
+    border-collapse: collapse; width: auto; min-width: 60%; max-width: calc(100% - 38px);
+    margin: 6px 0 10px 38px;
+    font-size: 9.3pt; break-inside: avoid;
+  }
+  th { background: #12304d; color: #fff; text-align: left; padding: 4px 7px; font-weight: 600; }
+  td { border-bottom: 1px solid #dde3e9; padding: 4px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f9fb; }
+  .tbl-tight td, .tbl-tight th { padding: 3px 6px; }
+  table.top12 { font-size: 8.8pt; margin: 4px 0 0 0; width: 100%; }
+  table.top12 td, table.top12 th { padding: 2px 5px; }
+  .qa.tight { margin-bottom: 2px; }
+  .top12box { break-inside: avoid; margin: 0; }
+  h3.sec.tight { margin-top: 8px; }
+  /* ---------- index ---------- */
+  .index { font-size: 9.4pt; columns: 2; column-gap: 22px; }
+  .index div { margin: 0 0 2px 0; break-inside: avoid; }
+  .index .ih { font-weight: 700; color: #12304d; margin-top: 6px; font-size: 9.8pt; }
+  .footnote { font-size: 8.6pt; color: #5b6b78; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">Viva / Oral Examination Preparation</div>
+  <h1>Design &amp; Analysis of Algorithms</h1>
+  <p class="sub">Unit III &mdash; Dynamic Programming<br>Unit IV &mdash; Branch and Bound &amp; Pattern Matching</p>
+  <div class="meta">
+    Topics covered: General Method of DP &middot; Chained Matrix Multiplication &middot; Optimal Storage on Tapes &middot;
+    All-Pairs Shortest Paths &middot; Optimal Binary Search Trees &middot; General Method of Branch and Bound &middot;
+    0/1 Knapsack &middot; Brute Force, KMP &amp; Boyer Moore Pattern Matching &middot; Huffman Coding and Data Compression.<br>
+    Format: question, then a direct answer you can speak in 30&ndash;60 seconds. Formulas, dry runs and one-line
+    justifications are included so you can answer follow-up questions.
+  </div>
+</div>
+
+<h3 class="sec">How to use this sheet</h3>
+<div class="qa"><p class="a" style="padding-left:0">
+Read the <b>question</b> out loud, then answer in <b>three parts</b>: (1) definition, (2) the recurrence or rule,
+(3) complexity or an example. Examiners award marks for the recurrence and the complexity, so never stop at the
+definition. Questions numbered <b>Q1&ndash;Q46</b> belong to Unit III; <b>Q47&ndash;Q86</b> belong to Unit IV.
+The last two pages are a rapid-fire list and a formula sheet for the final 10 minutes before you enter.
+</p></div>
+
+<h3 class="sec">Index</h3>
+<div class="index">
+  <div class="ih">Unit III &mdash; Dynamic Programming</div>
+  <div>A. General Method &mdash; Q1&ndash;Q10</div>
+  <div>B. Chained Matrix Multiplication &mdash; Q11&ndash;Q20</div>
+  <div>C. Optimal Storage on Tapes &mdash; Q21&ndash;Q27</div>
+  <div>D. All-Pairs Shortest Paths &mdash; Q28&ndash;Q38</div>
+  <div>E. Optimal Binary Search Trees &mdash; Q39&ndash;Q46</div>
+
+  <div class="ih">Unit IV &mdash; Branch and Bound &amp; Pattern Matching</div>
+  <div>F. Branch and Bound &mdash; General Method &mdash; Q47&ndash;Q56</div>
+  <div>G. 0/1 Knapsack using Branch and Bound &mdash; Q57&ndash;Q65</div>
+  <div>H. Pattern Matching: Brute Force, KMP, Boyer Moore &mdash; Q66&ndash;Q77</div>
+  <div>I. Huffman Coding and Data Compression &mdash; Q78&ndash;Q86</div>
+  <div>J. Rapid-fire one-liners &amp; formula sheet</div>
+</div>
+
+<h3 class="sec tight">The 12 questions most likely to be asked first</h3>
+<div class="qa tight top12box">
+  <table class="tbl-tight top12">
+    <tr><th>#</th><th>Question</th><th>Answer in one line</th><th>Q&nbsp;ref.</th></tr>
+    <tr><td>1</td><td>What is dynamic programming?</td><td>Solve each overlapping subproblem once, store it in a table, reuse it.</td><td>Q1</td></tr>
+    <tr><td>2</td><td>Two properties needed for DP?</td><td>Optimal substructure + overlapping subproblems.</td><td>Q2</td></tr>
+    <tr><td>3</td><td>DP vs greedy?</td><td>Greedy commits to one choice; DP examines all choices via a recurrence.</td><td>Q5</td></tr>
+    <tr><td>4</td><td>Matrix chain recurrence?</td><td><code>m[i][j] = min<sub>k</sub>(m[i][k]+m[k+1][j]+p<sub>i-1</sub>p<sub>k</sub>p<sub>j</sub>)</code>, <i>O(n&sup3;)</i>.</td><td>Q14</td></tr>
+    <tr><td>5</td><td>Optimal storage on tapes?</td><td>Sort lengths increasingly (SJF) &rarr; minimum mean retrieval time, <i>O(n log n)</i>.</td><td>Q23</td></tr>
+    <tr><td>6</td><td>Floyd recurrence?</td><td><code>A<sup>k</sup>[i][j] = min(A<sup>k-1</sup>[i][j], A<sup>k-1</sup>[i][k]+A<sup>k-1</sup>[k][j])</code>, k outermost.</td><td>Q29</td></tr>
+    <tr><td>7</td><td>Why OBST is not balanced?</td><td>The cost is expected comparisons, so probable keys must be higher up.</td><td>Q39</td></tr>
+    <tr><td>8</td><td>B&amp;B vs backtracking?</td><td>B&amp;B is for optimisation and prunes using bounds; backtracking only rejects infeasible states.</td><td>Q48</td></tr>
+    <tr><td>9</td><td>Knapsack bound in B&amp;B?</td><td>Profit so far + fractional (greedy) profit of the remaining capacity.</td><td>Q59</td></tr>
+    <tr><td>10</td><td>Why is KMP <i>O(n+m)</i>?</td><td>The text pointer never moves backwards; the failure function reuses matched prefixes.</td><td>Q71</td></tr>
+    <tr><td>11</td><td>Boyer Moore heuristics?</td><td>Bad character (last occurrence) + good suffix (re-align matched suffix), take the larger shift.</td><td>Q72</td></tr>
+    <tr><td>12</td><td>Why Huffman is optimal?</td><td>Two smallest frequencies are always siblings at maximum depth (exchange argument).</td><td>Q83</td></tr>
+  </table>
+</div>
+
+<!-- ================= UNIT III ================= -->
+<h2 class="unit"><span class="u-small">UNIT III</span>Dynamic Programming</h2>
+
+<h3 class="sec">A. General Method of Dynamic Programming</h3>
+
+<div class="qa">
+  <p class="q"><span class="num">Q1</span> What is dynamic programming?</p>
+  <p class="a">Dynamic programming (DP) is an algorithm design technique for optimisation problems in which the
+  problem is broken into <b>overlapping subproblems</b>, each subproblem is solved <b>only once</b>, its result is
+  stored in a <b>table</b>, and the stored results are reused to build the answer for bigger subproblems.
+  It turns an exponential-time recursive solution into a polynomial-time one by trading memory for time.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q2</span> When can we apply dynamic programming? What two properties are required?</p>
+  <p class="a">
+  <ul>
+    <li><b>Optimal substructure</b> &mdash; an optimal solution of the problem contains optimal solutions of its
+      subproblems (the principle of optimality).</li>
+    <li><b>Overlapping subproblems</b> &mdash; the same subproblems are solved again and again in a plain
+      recursive (divide-and-conquer) solution, so caching them helps.</li>
+    <li>Also required in practice: the subproblems are <b>independent</b> of each other and there is a clear
+      <b>ordering</b> so that the table can be filled bottom-up.</li>
+  </ul></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q3</span> State the principle of optimality (Bellman's principle).</p>
+  <p class="a">"Whatever the initial state and the initial decision may be, the remaining decisions must
+  constitute an optimal policy with regard to the state resulting from the first decision."<br>
+  In one sentence: <b>an optimal solution contains optimal solutions to its subproblems</b>, therefore we may
+  write the answer as a recurrence over smaller answers.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q4</span> Difference between divide and conquer and dynamic programming?</p>
+  <p class="a">
+  <table class="tbl-tight">
+    <tr><th>Divide and Conquer</th><th>Dynamic Programming</th></tr>
+    <tr><td>Subproblems are <b>disjoint / independent</b>.</td><td>Subproblems <b>overlap</b> (same subproblem reached by many paths).</td></tr>
+    <tr><td>No storing of results; recursion only.</td><td>Results stored in a table (memoisation or tabulation).</td></tr>
+    <tr><td>Top-down natural.</td><td>Usually bottom-up (top-down is memoisation).</td></tr>
+    <tr><td>Example: merge sort, quick sort, binary search.</td><td>Example: matrix chain, Floyd-Warshall, 0/1 knapsack, OBST.</td></tr>
+  </table></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q5</span> Difference between dynamic programming and greedy method?</p>
+  <p class="a">
+  <ul>
+    <li><b>Greedy</b>: takes the best choice available <i>now</i> and never reconsiders; makes one pass; fast
+      (<i>O(n log n)</i>) but not always optimal (e.g. 0/1 knapsack).</li>
+    <li><b>DP</b>: considers <i>all</i> choices at each step through a recurrence, guarantees the optimum if the
+      problem has optimal substructure; slower (<i>O(n&middot;M)</i>, <i>O(n&sup3;)</i>) and needs a table.</li>
+    <li>Both rely on optimal substructure; only DP tolerates overlapping subproblems, and only DP can "undo" a
+      wrong-looking choice.</li>
+  </ul></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q6</span> What is memoisation? How does it differ from tabulation?</p>
+  <p class="a"><b>Memoisation</b> = top-down recursion plus a cache: write the recursive formula unchanged, but
+  before computing, check the table. <b>Tabulation</b> = bottom-up: decide the table's dimensions and filling
+  order, solve the smallest subproblems first, then grow. Memoisation solves only the subproblems actually
+  needed, tabulation has no recursion overhead and is easier to analyse and to space-optimise.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q7</span> What are the steps of developing a DP algorithm?</p>
+  <p class="a">
+  <ul>
+    <li>1. Prove/show that the problem has <b>optimal substructure</b> and characterise an optimal solution.</li>
+    <li>2. Define the <b>state</b> (what do the table indices mean?).</li>
+    <li>3. Write the <b>recurrence relation</b> with correct base cases.</li>
+    <li>4. Choose the <b>table size</b> and the <b>filling order</b> (usually by increasing subproblem size).</li>
+    <li>5. Compute the answer and reconstruct the solution (usually from an extra decision/root table).</li>
+    <li>6. State <b>time and space complexity</b>.</li>
+  </ul></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q8</span> Why does DP use extra memory? Is that a disadvantage?</p>
+  <p class="a">Because it stores every distinct subproblem answer. It <i>is</i> a space cost, but it converts an
+  exponential number of function calls into a constant number of table lookups. Often space can be reduced
+  (rolling arrays): matrix chain needs only the previous two diagonals in some formulations, Floyd needs no
+  extra matrix (in-place), 0/1 knapsack can be done with two rows <code>dp[i-1][*]</code> and <code>dp[i][*]</code>.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q9</span> Why is it called "dynamic programming"? Who gave it?</p>
+  <p class="a">Named by <b>Richard Bellman</b> (1950s). "Programming" here means <i>planning</i> (as in linear
+  programming), not writing code; "dynamic" because the decision tables were built in stages. He chose a word
+  that would sound impressive to a research funder.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q10</span> Which problems in this unit use DP and what is the complexity of each?</p>
+  <p class="a">
+  <table class="tbl-tight">
+    <tr><th>Problem</th><th>Table (state)</th><th>Time</th><th>Space</th></tr>
+    <tr><td>Chained matrix multiplication</td><td><code>m[i][j]</code>, 1 &le; i &le; j &le; n</td><td><i>O(n&sup3;)</i></td><td><i>O(n&sup2;)</i></td></tr>
+    <tr><td>All-pairs shortest paths (Floyd)</td><td><code>A<sup>k</sup>[i][j]</code>, k = 0..n</td><td><i>O(n&sup3;)</i></td><td><i>O(n&sup2;)</i></td></tr>
+    <tr><td>Optimal binary search tree</td><td><code>c[i][j]</code>, <code>w[i][j]</code>, <code>r[i][j]</code></td><td><i>O(n&sup3;)</i></td><td><i>O(n&sup2;)</i></td></tr>
+    <tr><td>0/1 knapsack (for comparison)</td><td><code>V[i][w]</code></td><td><i>O(nM)</i></td><td><i>O(nM)</i></td></tr>
+  </table>
+  (Optimal storage on tapes looks like it belongs here but is solved by a <b>greedy</b> sort &mdash; see section C.)</p>
+</div>
+
+<h3 class="sec">B. Chained (Matrix Chain) Multiplication</h3>
+
+<div class="qa">
+  <p class="q"><span class="num">Q11</span> State the chained matrix multiplication problem.</p>
+  <p class="a">Given a chain of <i>n</i> matrices <i>A<sub>1</sub>A<sub>2</sub>&hellip;A<sub>n</sub></i> where
+  <i>A<sub>i</sub></i> has dimension <i>p<sub>i-1</sub> &times; p<sub>i</sub></i>, find a
+  <b>fully parenthesised order of multiplication</b> that minimises the total number of scalar multiplications.
+  Matrix multiplication is associative, so any parenthesisation gives the same answer &mdash; but at very
+  different costs.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q12</span> Why does the order of multiplication matter? Give an example.</p>
+  <p class="a">Because multiplying an <i>a&times;b</i> matrix by a <i>b&times;c</i> matrix costs
+  <i>a&middot;b&middot;c</i> scalar multiplications. Take
+  <i>A<sub>1</sub></i> = 10&times;20, <i>A<sub>2</sub></i> = 20&times;5, <i>A<sub>3</sub></i> = 5&times;15:
+  <table class="tbl-tight">
+    <tr><th>Order</th><th>Cost</th><th>Total</th></tr>
+    <tr><td>(A<sub>1</sub>A<sub>2</sub>)A<sub>3</sub></td><td>10&middot;20&middot;5 = 1000, then 10&middot;5&middot;15 = 750</td><td><b>1750</b></td></tr>
+    <tr><td>A<sub>1</sub>(A<sub>2</sub>A<sub>3</sub>)</td><td>20&middot;5&middot;15 = 1500, then 10&middot;20&middot;15 = 3000</td><td>4500</td></tr>
+  </table>
+  Same matrices, same result, but 1750 vs 4500 &mdash; a factor of 2.6. That is why we optimise the order.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q13</span> How many different ways can we parenthesise a chain of n matrices?</p>
+  <p class="a">The number of full parenthesations is the <b>Catalan number</b>
+  <i>C(n-1) = (1/n)&middot;C(2n-2, n-1)</i>, which is about <i>4<sup>n</sup> / n<sup>1.5</sup></i> &mdash;
+  exponential. For n = 10 it is already 4862, for n = 20 over 1.7 billion. Exhaustive search is therefore
+  impossible, which motivates DP.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q14</span> Define the DP state and the recurrence for matrix chain multiplication.</p>
+  <p class="a">Let <b>m[i][j]</b> = minimum number of scalar multiplications needed to compute the product
+  <i>A<sub>i</sub>&hellip;A<sub>j</sub></i>.
+  <pre>m[i][i] = 0                          (one matrix: nothing to multiply)
+
+m[i][j] = min  { m[i][k] + m[k+1][j] + p[i-1] * p[k] * p[j] }   for i &lt;= k &lt; j</pre>
+  <i>k</i> is the <b>split point</b>: we first compute the left part <i>A<sub>i</sub>&hellip;A<sub>k</sub></i>,
+  then the right part <i>A<sub>k+1</sub>&hellip;A<sub>j</sub></i>, then multiply those two results, which are
+  of size <i>p<sub>i-1</sub>&times;p<sub>k</sub></i> and <i>p<sub>k</sub>&times;p<sub>j</sub></i>.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q15</span> In what order is the m table filled and why?</p>
+  <p class="a">By <b>increasing chain length</b> <i>L = j - i + 1</i>: first all chains of length 2, then 3,
+  &hellip; up to n. Reason: to compute a chain of length L we need answers for smaller chains, which are already
+  on earlier diagonals. Filling row-wise from i = 1 would read cells that are still empty. Only the upper
+  triangle (i &le; j) is used.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q16</span> What are the time and space complexities of matrix chain multiplication?</p>
+  <p class="a">
+  <ul>
+    <li><b>Time O(n&sup3;)</b> &mdash; there are about <i>n&sup2;/2</i> table entries and each entry tries up to
+      <i>n</i> split points.</li>
+    <li><b>Space O(n&sup2;)</b> for <code>m</code> and <code>s</code> tables (two n&times;n matrices).</li>
+    <li><b>Input size</b> is only the <i>n+1</i> dimensions, so this is pseudo-polynomial in the description
+      size &mdash; a classic remark examiners like.</li>
+    <li>At least <i>&Omega;(n&sup2;)</i> is needed, because the answer depends on all <i>O(n&sup2;)</i>
+      subproblems.</li>
+  </ul></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q17</span> How do you reconstruct the optimal parenthesisation?</p>
+  <p class="a">Keep a second table <b>s[i][j] = the k that gave the minimum</b>. Starting from
+  <code>s[1][n]</code>, print a bracket, recurse on (1, k) and (k+1, n), and print the closing bracket. Because
+  the table is small and already computed, reconstruction is <i>O(n)</i>.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q18</span> Write the C++ code for matrix chain multiplication.</p>
+  <p class="a">
+  <pre>int matrixChain(vector&lt;int&gt; &amp;p)   // A_i has size p[i-1] x p[i]
+{
+    int n = p.size() - 1;               // number of matrices
+    vector&lt;vector&lt;int&gt;&gt; m(n + 1, vector&lt;int&gt;(n + 1, 0));
+    vector&lt;vector&lt;int&gt;&gt; s(n + 1, vector&lt;int&gt;(n + 1, 0));
+
+    for (int L = 2; L &lt;= n; L++)                 // chain length
+        for (int i = 1; i &lt;= n - L + 1; i++) {   // start
+            int j = i + L - 1;                   // end
+            m[i][j] = INT_MAX;
+            for (int k = i; k &lt; j; k++) {        // try every split
+                int q = m[i][k] + m[k+1][j] + p[i-1] * p[k] * p[j];
+                if (q &lt; m[i][j]) { m[i][j] = q; s[i][j] = k; }
+            }
+        }
+    return m[1][n];      // minimum number of scalar multiplications
+}</pre></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q19</span> Dry run: p = (10, 20, 5, 15). Find the optimum.</p>
+  <p class="a">
+  <table class="tbl-tight">
+    <tr><th>Chain</th><th>Computation</th><th>m[i][j]</th><th>k</th></tr>
+    <tr><td>m[1][2]</td><td>10&middot;20&middot;5</td><td>1000</td><td>1</td></tr>
+    <tr><td>m[2][3]</td><td>20&middot;5&middot;15</td><td>1500</td><td>2</td></tr>
+    <tr><td>m[1][3]</td><td>k=1: 0+1500+10&middot;20&middot;15=4500<br>k=2: 1000+0+10&middot;5&middot;15=1750</td><td><b>1750</b></td><td>2</td></tr>
+  </table>
+  Minimum = 1750 by splitting at k = 2, i.e. <b>(A<sub>1</sub>A<sub>2</sub>)A<sub>3</sub></b>.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q20</span> Why can't we solve matrix chain multiplication by a greedy rule (e.g. always multiply the cheapest adjacent pair first)?</p>
+  <p class="a">Because a locally cheap multiplication changes the dimensions for the next step, and the
+  consequence may be a much more expensive product later; there is no greedy-choice property. The choice must be
+  made with knowledge of the future cost, which is exactly what the recurrence
+  <code>m[i][k] + m[k+1][j] + p[i-1]p[k]p[j]</code> provides. Greedy can be arbitrarily bad on constructed
+  examples.</p>
+  <div class="tip"><b>Viva tip:</b> If asked only for the recurrence, write it and immediately say
+  "<i>the table is filled by increasing chain length, time O(n&sup3;), space O(n&sup2;)</i>" &mdash; the examiner
+  usually stops there.</div>
+</div>
+
+<h3 class="sec">C. Optimal Storage on Tapes</h3>
+
+<div class="qa">
+  <p class="q"><span class="num">Q21</span> State the optimal storage on tapes problem.</p>
+  <p class="a">We have <i>n</i> programs (files/records) of lengths <i>l<sub>1</sub>, l<sub>2</sub>, &hellip;,
+  l<sub>n</sub></i> to be stored on a single tape. Programs are retrieved one after another in the stored order,
+  and retrieving a program means reading the tape from the beginning up to the end of that program. We must
+  decide the <b>order of storage</b> so that the <b>mean retrieval time (MRT)</b> is minimum.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q22</span> Write the mean retrieval time formula.</p>
+  <p class="a">If programs are stored in the order <i>i<sub>1</sub>, i<sub>2</sub>, &hellip;, i<sub>n</sub></i>,
+  then the retrieval time of the program at position <i>r</i> is the sum of the lengths of all programs up to it:
+  <pre>t_r = l[i_1] + l[i_2] + ... + l[i_r]
+
+MRT = (1/n) * SUM over r = 1..n  of  t_r
+
+Equivalently:  MRT = (1/n) * SUM over r  of  (n - r + 1) * l[i_r]</pre>
+  The second form shows why the ordering matters: the program stored <i>first</i> is counted <i>n</i> times, the
+  last one only once.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q23</span> What is the optimal order and why?</p>
+  <p class="a">Store the programs in <b>non-decreasing (increasing) order of length</b> &mdash; the shortest job
+  first (SJF / SPT) rule. In the formula <code>MRT = (1/n)&middot;SUM (n-r+1)&middot;l[i_r]</code> the multipliers
+  <i>n, n-1, &hellip;, 1</i> are decreasing, so by the rearrangement inequality we must multiply the smallest
+  length by the largest multiplier. Hence increasing order of length is optimal.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q24</span> Prove the correctness of the greedy order (exchange argument).</p>
+  <p class="a">Suppose an optimal schedule has two neighbouring programs <i>a</i> then <i>b</i> with
+  <i>l<sub>a</sub> &gt; l<sub>b</sub></i>. Let <i>S</i> be the sum of the lengths stored before them. Then:
+  <pre>cost before swap: (S + la) + (S + la + lb) = 2S + 2la + lb
+cost after  swap: (S + lb) + (S + lb + la) = 2S + 2lb + la
+difference = la - lb  &gt; 0</pre>
+  Swapping strictly reduces the total, contradicting optimality. Therefore no such inversion exists in an optimal
+  order, i.e. the lengths are non-decreasing. Both the total and the mean decrease together, so MRT is minimised
+  by the same order.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q25</span> Example: lengths 5, 10, 3 on one tape. Find the optimal MRT.</p>
+  <p class="a">Sorted order: <b>3, 5, 10</b>.
+  <table class="tbl-tight">
+    <tr><th>Order</th><th>Retrieval times</th><th>Total</th><th>MRT</th></tr>
+    <tr><td>3, 5, 10 (best)</td><td>3, 8, 18</td><td>29</td><td><b>29/3 = 9.67</b></td></tr>
+    <tr><td>5, 10, 3</td><td>5, 15, 28</td><td>48</td><td>16.00</td></tr>
+    <tr><td>10, 5, 3</td><td>10, 15, 18</td><td>43</td><td>14.33</td></tr>
+  </table>
+  Checking all 6 permutations confirms that 3, 5, 10 gives the minimum.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q26</span> What is the complexity? Is any DP table needed?</p>
+  <p class="a">The only real work is <b>sorting</b>: <i>O(n log n)</i>, then an <i>O(n)</i> prefix-sum pass.
+  Space <i>O(1)</i> extra (or <i>O(n)</i> if the order must be stored). <b>No DP table is needed</b> &mdash; the
+  problem has the greedy-choice property, so it is solved by a greedy algorithm, not by DP, even though the
+  syllabus groups it with DP.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q27</span> What if there are k &gt; 1 tapes? Does the same greedy rule work?</p>
+  <p class="a">No. With several tapes, programs on <i>different</i> tapes are read in parallel, so total time is
+  governed by the <i>heaviest</i> tape; simple sorting fails. The 2-tape case can be solved by DP over subsets
+  (distribute the longest remaining program to the lighter tape among the optimal partitions), and for general
+  <i>k</i> the problem is NP-hard (it contains multiprocessor makespan scheduling). This is why the standard
+  syllabus result is only for a <b>single tape</b>.</p>
+</div>
+
+<h3 class="sec">D. All-Pairs Shortest Paths (Floyd&ndash;Warshall)</h3>
+
+<div class="qa">
+  <p class="q"><span class="num">Q28</span> State the all-pairs shortest path problem.</p>
+  <p class="a">Given a weighted directed graph <i>G = (V, E)</i> with <i>n</i> vertices and a weight matrix
+  <code>W[i][j]</code> (edge weight, 0 on the diagonal, &infin; if no edge), find the length of the shortest path
+  <b>between every ordered pair of vertices</b> &mdash; i.e. produce the matrix <code>D[i][j]</code> containing all
+  <i>n&sup2;</i> distances.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q29</span> Explain the Floyd&ndash;Warshall DP formulation and its recurrence.</p>
+  <p class="a">Define <code>A<sup>k</sup>[i][j]</code> = length of the shortest path from <i>i</i> to <i>j</i> that
+  uses only vertices from the set <b>{1, 2, &hellip;, k}</b> as intermediate vertices.
+  <pre>A^0[i][j] = W[i][j]                       (no intermediate vertex allowed)
+
+A^k[i][j] = min( A^(k-1)[i][j],                       &lt;-- do not use vertex k
+                 A^(k-1)[i][k] + A^(k-1)[k][j] )      &lt;-- go  i .. k .. j</pre>
+  After all <i>n</i> stages, <code>A<sup>n</sup></code> is the answer. The matrix can be updated
+  <b>in place</b>: at stage <i>k</i>, row <i>k</i> and column <i>k</i> already contain the stage-<i>k</i> values,
+  so overwriting <code>A<sup>k-1</sup></code> is safe.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q30</span> Write the algorithm.</p>
+  <p class="a">
+  <pre>void floyd(vector&lt;vector&lt;int&gt;&gt; &amp;d)   // d[i][j] = weight, INF if no edge, 0 if i == j
+{
+    int n = d.size();
+    for (int k = 0; k &lt; n; k++)            // k = allowed intermediate vertex
+        for (int i = 0; i &lt; n; i++)
+            for (int j = 0; j &lt; n; j++)
+                if (d[i][k] + d[k][j] &lt; d[i][j])      // relaxation
+                    d[i][j] = d[i][k] + d[k][j];
+}</pre>
+  Note the loop order: <b>k must be outermost</b>. If <i>k</i> were the inner loop the DP stages would be
+  computed in the wrong order and the distances would be wrong &mdash; a favourite viva question.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q31</span> What is the complexity and why is it acceptable?</p>
+  <p class="a">Three nested loops over <i>n</i> vertices &rArr; <b><i>O(n&sup3;)</i> time</b>, and
+  <b><i>O(n&sup2;)</i> space</b> for one matrix. The input itself is <i>O(n&sup2;)</i> and the output is
+  <i>n&sup2;</i> numbers, so the algorithm is optimal up to constants for dense graphs.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q32</span> Does Floyd&ndash;Warshall work with negative edge weights? With negative cycles?</p>
+  <p class="a"><b>Negative edges: yes</b> &mdash; at every stage all candidate paths are examined, not just the
+  locally cheapest ones (unlike Dijkstra). <b>Negative cycles: no</b> &mdash; if a reachable negative cycle
+  exists, the shortest path is undefined (&minus;&infin;) and the matrix keeps decreasing, so the algorithm
+  silently returns garbage. Detect it as in Q33.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q33</span> How do you detect a negative cycle after running Floyd?</p>
+  <p class="a">Check the diagonal: if <code>d[i][i] &lt; 0</code> for any <i>i</i>, there is a negative cycle
+  through <i>i</i>. Without negative cycles the diagonal stays 0, because the shortest path from <i>i</i> to
+  <i>i</i> is the empty path of length 0.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q34</span> Why is this a DP algorithm and not a greedy one like Dijkstra?</p>
+  <p class="a">Dijkstra fixes a vertex as "final" using a locally minimum tentative distance (a greedy choice) and
+  never reconsiders it &mdash; that breaks as soon as a negative edge appears later. Floyd never commits: it
+  builds <code>A<sup>k</sup></code> from <code>A<sup>k-1</sup></code> by considering <b>both</b> options (use
+  vertex <i>k</i> or not) at every stage, which is exactly the DP way of exploring all decisions. Its
+  <b>optimal substructure</b>: a shortest <i>i&rarr;j</i> path through <i>k</i> consists of a shortest
+  <i>i&rarr;k</i> path and a shortest <i>k&rarr;j</i> path.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q35</span> What is Warshall's algorithm? How does it differ from Floyd's?</p>
+  <p class="a"><b>Warshall's algorithm</b> computes the <b>transitive closure</b>: a boolean matrix
+  <code>reach[i][j]</code> = "is there a path from i to j?". Same triple loop, but <code>OR</code>/<code>AND</code>
+  replace <code>min</code>/<code>+</code>:
+  <pre>reach[i][j] = reach[i][j] || (reach[i][k] &amp;&amp; reach[k][j]);</pre>
+  Floyd is the same DP over the arithmetic semiring (min, +), giving distances instead of just reachability.
+  Both are <i>O(n&sup3;)</i>.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q36</span> Compare Floyd&ndash;Warshall with running Dijkstra n times, and with Bellman&ndash;Ford.</p>
+  <p class="a">
+  <table class="tbl-tight">
+    <tr><th>Method</th><th>Time</th><th>Negative edges</th><th>Remark</th></tr>
+    <tr><td>Floyd&ndash;Warshall</td><td><i>O(n&sup3;)</i>, tiny constant</td><td>Yes (no neg. cycle)</td><td>Best for dense graphs / small n; all pairs at once</td></tr>
+    <tr><td>Dijkstra from every vertex</td><td><i>O(n&sup3;)</i> with array, <i>O(n&middot;E&middot;log n)</i> with heap</td><td>No</td><td>Better on sparse graphs with non-negative weights</td></tr>
+    <tr><td>Bellman&ndash;Ford from every vertex</td><td><i>O(n&middot;V&middot;E)</i> = <i>O(n&#8308;)</i> on dense graphs</td><td>Yes</td><td>Used when negative edges exist but graph is sparse</td></tr>
+  </table></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q37</span> Dry run on a small graph. Edges: 1&rarr;2 = 3, 1&rarr;3 = 8, 2&rarr;3 = 2, 3&rarr;4 = 1, 2&rarr;4 = 10.</p>
+  <p class="a">Track one entry, <code>d[1][4]</code>:
+  <table class="tbl-tight">
+    <tr><th>Stage</th><th>d[1][4]</th><th>Reason</th></tr>
+    <tr><td>A<sup>0</sup></td><td>&infin;</td><td>no direct edge</td></tr>
+    <tr><td>A<sup>2</sup></td><td>13</td><td>1&rarr;2&rarr;4 = 3 + 10</td></tr>
+    <tr><td>A<sup>3</sup></td><td><b>6</b></td><td>min(13, d[1][3] + d[3][4]) = min(13, 5 + 1)</td></tr>
+    <tr><td>A<sup>4</sup></td><td>6</td><td>vertex 4 as intermediate gives nothing new</td></tr>
+  </table>
+  Similarly d[1][3] = 5 and d[2][4] = 3. Final answer rows:
+  (0, 3, 5, 6), (&infin;, 0, 2, 3), (&infin;, &infin;, 0, 1), (&infin;, &infin;, &infin;, 0).</p>
+  <div class="tip"><b>Viva tip:</b> you rarely need full arithmetic. Say "stage <i>k</i> allows vertex <i>k</i> as
+  an intermediate and relaxes every pair once" and show one entry changing. That is what the examiner checks.</div>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q38</span> How do you reconstruct the actual path, not just its length?</p>
+  <p class="a">Keep <code>via[i][j]</code> (a.k.a. <code>next[i][j]</code>); whenever
+  <code>d[i][k] + d[k][j] &lt; d[i][j]</code> set <code>via[i][j] = k</code>. Then
+  path(i, j) = path(i, k) + path(k, j), recursively, until a direct edge remains. Extra space <i>O(n&sup2;)</i>.</p>
+</div>
+
+<h3 class="sec">E. Optimal Binary Search Trees</h3>
+
+<div class="qa">
+  <p class="q"><span class="num">Q39</span> What is an optimal binary search tree (OBST)?</p>
+  <p class="a">Given <i>n</i> keys <i>k<sub>1</sub> &lt; &hellip; &lt; k<sub>n</sub></i> with successful-search
+  probabilities <i>p<sub>1</sub>&hellip;p<sub>n</sub></i> and <i>n+1</i> dummy (failure) keys
+  <i>d<sub>0</sub>&hellip;d<sub>n</sub></i> with probabilities <i>q<sub>0</sub>&hellip;q<sub>n</sub></i>, build the
+  BST that minimises the <b>expected number of comparisons</b> over all searches. The result is usually
+  <b>not</b> a height-balanced tree: keys searched often must be near the root.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q40</span> Write the cost of a binary search tree.</p>
+  <p class="a">With the root at depth 0, a successful search for a key at depth <i>d</i> costs <i>d+1</i>
+  comparisons, while an unsuccessful search ends at a dummy node (NULL leaf) at some depth <i>d'</i> and costs
+  <i>d'</i> comparisons:
+  <pre>cost(T) = SUM over real keys k    p_k * (depth(k) + 1)
+        + SUM over dummy keys d   q_d * (depth(d))</pre>
+  Since all probabilities sum to 1, this is the expected number of comparisons, and it is what we minimise.
+  <br><b>Convention note (say this if pressed):</b> some textbooks (Horowitz &amp; Sahni) also count the final
+  comparison with the NULL node for an unsuccessful search, i.e. <code>q_d*(depth(d)+1)</code>. Both conventions
+  differ only by the constant <code>SUM q_d</code>, so they give the <b>same optimal tree</b>; the second one is
+  the reason the recurrence has the base case <code>c[i][i-1] = q[i-1]</code> and adds <code>w[i][j]</code> at
+  every level.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q41</span> Give the DP recurrence for OBST.</p>
+  <p class="a">Let <code>c[i][j]</code> = minimum expected cost of a tree holding keys <i>k<sub>i</sub>&hellip;k<sub>j</sub></i>
+  (dummies <i>d<sub>i-1</sub>&hellip;d<sub>j</sub></i>) and <code>w[i][j]</code> = sum of all those probabilities.
+  <pre>w[i][j] = w[i][j-1] + p_j + q_j             (compute weights incrementally, O(1) each)
+
+c[i][j] = min over i &lt;= r &lt;= j { c[i][r-1] + c[r+1][j] }  +  w[i][j]
+
+c[i][i-1] = q[i-1]         (empty tree = one dummy key)
+w[i][i-1] = q[i-1]</pre>
+  The term <code>+ w[i][j]</code> is added because making <i>r</i> the root pushes every key in the range one
+  level deeper, so all their probabilities are paid once more. <code>r[i][j]</code> stores the winning root.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q42</span> What is the table size, the filling order and the complexity?</p>
+  <p class="a">Three <i>(n+1)&times;(n+1)</i> tables (<code>c</code>, <code>w</code>, <code>r</code>) &rArr;
+  <b>space <i>O(n&sup2;)</i></b>. Fill by <b>increasing number of keys</b> (1 key, then 2 keys, &hellip;) since
+  <code>c[i][j]</code> depends only on shorter ranges. Each entry tries every root <i>r</i> &rArr;
+  <b>time <i>O(n&sup3;)</i></b>, reduced to <i>O(n&sup2;)</i> by Knuth's optimisation (Q44).</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q43</span> Example: keys A, B, C with p = 0.4, 0.5, 0.1 (all q = 0). Find the optimal tree.</p>
+  <p class="a">Try every root:
+  <table class="tbl-tight">
+    <tr><th>Root</th><th>Cost</th><th>Total</th></tr>
+    <tr><td>A</td><td>0.4&middot;1 + 0.5&middot;2 + 0.1&middot;3</td><td>1.7</td></tr>
+    <tr><td>B</td><td>0.5&middot;1 + 0.4&middot;2 + 0.1&middot;2</td><td><b>1.5</b></td></tr>
+    <tr><td>C</td><td>0.1&middot;1 + 0.4&middot;2 + 0.5&middot;3</td><td>2.4</td></tr>
+  </table>
+  Optimal: root <b>B</b>, left child A, right child C &rarr; expected cost 1.5. (This tree happens to be balanced
+  only because 0.5 is the middle probability. With p = 0.7, 0.2, 0.1 the best tree is the skewed chain
+  A&rarr;B&rarr;C with cost 1.4, while the balanced tree costs 1.6 &mdash; good counter-example to quote.)</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q44</span> What is Knuth's optimisation for OBST?</p>
+  <p class="a">Knuth proved the optimal roots are monotone: <code>r[i][j-1] &lt;= r[i][j] &lt;= r[i+1][j]</code>.
+  So the inner loop need not try all <i>j-i+1</i> roots &mdash; only that interval. Total work becomes
+  <b><i>O(n&sup2;)</i></b> time (space still <i>O(n&sup2;)</i>).</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q45</span> Why are dummy keys needed at all?</p>
+  <p class="a">A BST with <i>n</i> keys has <i>n+1</i> empty subtrees, one between each pair of consecutive keys and
+  one at each end. Every unsuccessful search ends in one of them, and those searches cost real comparisons. Their
+  probabilities <i>q<sub>i</sub></i> restrict how deep the empty positions may be, so ignoring them can give a
+  suboptimal tree. They also give the base case <code>c[i][i-1] = q[i-1]</code>.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q46</span> Why is DP applicable to OBST? State the optimal substructure.</p>
+  <p class="a">If <i>r</i> is the root of an optimal tree for keys <i>i..j</i>, then its left subtree must be an
+  optimal BST for <i>i..r-1</i> and its right subtree an optimal BST for <i>r+1..j</i>; otherwise replacing a
+  subtree with a cheaper one would give a cheaper overall tree &mdash; contradiction. Also, since the keys are
+  sorted, every subtree covers a <b>contiguous range</b> of keys, which is exactly why the two-index state
+  <code>c[i][j]</code> is sufficient.</p>
+  <div class="warn"><b>Common mistake:</b> answering "we build a balanced tree". The point is that the tree is
+  <i>probability-biased</i>; the objective is expected search cost, not height.</div>
+</div>
+<!-- ================= UNIT IV ================= -->
+<h2 class="unit"><span class="u-small">UNIT IV</span>Branch and Bound &amp; Pattern Matching</h2>
+
+<h3 class="sec">F. Branch and Bound &mdash; General Method</h3>
+
+<div class="qa">
+  <p class="q"><span class="num">Q47</span> What is branch and bound?</p>
+  <p class="a">Branch and bound (B&amp;B) is a <b>systematic state-space search</b> technique for solving
+  combinatorial <b>optimisation</b> problems. The solution space is organised as a <b>state space tree</b>:
+  <b>branching</b> generates the children (the next decisions) and <b>bounding</b> computes an optimistic value
+  for each node; if that value cannot beat the best solution found so far, the whole subtree is discarded
+  (<b>pruned</b>). In the best case this avoids exploring most of an exponential tree.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q48</span> Difference between backtracking and branch and bound?</p>
+  <p class="a">
+  <table class="tbl-tight">
+    <tr><th>Backtracking</th><th>Branch and Bound</th></tr>
+    <tr><td>Solves <b>decision / feasibility</b> problems ("is there a solution?").</td><td>Solves <b>optimisation</b> problems ("what is the best solution?").</td></tr>
+    <tr><td>Depth-first (LIFO) only.</td><td>DFS (LIFO), BFS (FIFO) or best-first / least-cost (LC).</td></tr>
+    <tr><td>Prunes only <b>infeasible</b> nodes.</td><td>Prunes infeasible nodes <b>and</b> nodes whose bound cannot beat the current best.</td></tr>
+    <tr><td>No cost function needed.</td><td>Needs a <b>bounding function</b> for every node.</td></tr>
+    <tr><td>Example: n-queens, graph colouring.</td><td>Example: 0/1 knapsack, TSP, job scheduling.</td></tr>
+  </table>
+  Both build and traverse a state space tree; B&amp;B asks "how good can this subtree be?" while backtracking
+  only asks "is this subtree still valid?".</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q49</span> What is a bounding function? What properties must it have?</p>
+  <p class="a">A bounding function <code>ub(x)</code> assigns an <b>optimistic estimate</b> of the best objective
+  value reachable in the subtree rooted at node <i>x</i>. For a maximisation problem it must be an
+  <b>upper bound</b>, i.e. <code>ub(x) &gt;= true best value in subtree(x)</code>; for minimisation a lower
+  bound. It must be <b>cheap to compute</b> (usually a greedy or fractional relaxation) and must <b>never
+  underestimate</b> for maximisation &mdash; otherwise a good solution could be pruned and the answer would be
+  wrong.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q50</span> How is the pruning decision written?</p>
+  <p class="a">For maximisation, with <code>best</code> = value of the best complete solution found so far:
+  <pre>if (ub(x) &lt;= best)      kill node x (and its whole subtree)   // cannot improve
+if (ub(x) &gt;  best)      keep x as a "live node" and expand it</pre>
+  For minimisation the inequality reverses: kill when <code>lb(x) &gt;= best</code>. B&amp;B terminates when no
+  live node is left, or (in the LC version) when the best live node's bound is not better than the best solution
+  already found &mdash; then that solution is optimal.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q51</span> What is the cost function used by least-cost branch and bound?</p>
+  <p class="a">Each node gets an estimate <code>&#265;(x) = g(x) + &#285;(x)</code>, where <code>g(x)</code> is the
+  cost already spent to reach <i>x</i> and <code>&#285;(x)</code> is a lower bound on the extra cost needed from
+  <i>x</i> to a complete solution. Live nodes are kept in a <b>min-heap on &#265;</b> and the node with the
+  smallest estimate is expanded next. Because <code>&#285;</code> is a lower bound, LC search expands the most
+  promising node first &mdash; it behaves like an "intelligent" Dijkstra over the state space.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q52</span> Name the three search strategies of B&amp;B and compare them.</p>
+  <p class="a">
+  <table class="tbl-tight">
+    <tr><th>Strategy</th><th>Data structure</th><th>Order</th><th>Good for</th></tr>
+    <tr><td><b>FIFO</b> (BFS-like)</td><td>Queue</td><td>Level by level</td><td>Reaching a good solution early, simple; needs lots of memory</td></tr>
+    <tr><td><b>LIFO</b> (DFS-like)</td><td>Stack</td><td>Deepest first</td><td>Low memory; finds <i>a</i> solution quickly</td></tr>
+    <tr><td><b>LC / LCBB</b> (best-first)</td><td>Min-heap on &#265;(x)</td><td>Most promising first</td><td>Fewest nodes expanded; best pruning; more memory &amp; bookkeeping</td></tr>
+  </table>
+  All three give the same optimal answer &mdash; they differ only in <i>how many nodes</i> they expand.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q53</span> Explain state space tree terminology.</p>
+  <p class="a">
+  <ul>
+    <li><b>State space tree</b>: tree of all partial/complete solutions; root = no decision taken, level <i>i</i> =
+      decision about item/variable <i>i</i>.</li>
+    <li><b>Live node</b>: generated but its children not yet generated.</li>
+    <li><b>E-node</b> (expansion node): the live node currently being expanded.</li>
+    <li><b>Dead node</b>: killed &mdash; either infeasible or its bound cannot improve the best solution.</li>
+    <li><b>Answer / solution node</b>: a complete feasible solution (a leaf of interest).</li>
+  </ul></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q54</span> Why is branch and bound still exponential in the worst case?</p>
+  <p class="a">Because if the bounding function is weak (bounds close to the true values everywhere), almost no
+  node can be pruned and the whole tree of <i>O(2<sup>n</sup>)</i> (or <i>n!</i>) nodes is generated. B&amp;B is
+  an <b>exact but heuristic-guided</b> method: it saves work in practice, it does not change the theoretical
+  worst case. A good bound plus a good initial incumbent (from a greedy solution) is what makes it fast.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q55</span> What does "reduction" mean in B&amp;B (cost matrix reduction)?</p>
+  <p class="a">In the TSP version, the cost matrix is "reduced" by subtracting the minimum of every row and then
+  every column; the sum of the subtracted values is a lower bound on any tour. Each node's matrix is reduced
+  again, and the accumulated reduction values give the bound <code>&#265;(x)</code>. This is the classic
+  <b>reduced cost matrix</b> technique of Little et al. (not needed for knapsack but commonly asked as the
+  "general method" example).</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q56</span> Which problems are solved by branch and bound?</p>
+  <p class="a">0/1 knapsack, travelling salesperson, job sequencing with deadlines, assignment problem, integer
+  linear programming, graph colouring (optimisation version), set covering, facility location. Anything with a
+  combinatorial state space tree and a computable optimistic bound.</p>
+</div>
+
+<h3 class="sec">G. 0/1 Knapsack Problem using Branch and Bound</h3>
+
+<div class="qa">
+  <p class="q"><span class="num">Q57</span> State the 0/1 knapsack problem. Why can't greedy solve it?</p>
+  <p class="a">Given <i>n</i> items with weights <i>w<sub>i</sub></i> and profits <i>p<sub>i</sub></i> and a
+  knapsack of capacity <i>M</i>, choose a subset maximising total profit subject to total weight &le; <i>M</i>.
+  Each item is taken fully or not at all.
+  Greedy by profit/weight ratio solves the <b>fractional</b> version optimally, but for 0/1 it can fail: with
+  <i>w</i> = (10, 20, 30), <i>p</i> = (60, 100, 120), <i>M</i> = 50, greedy takes item 1 then item 2 (profit 160,
+  weight 30) and cannot take item 3; the optimum is items 2 + 3 = 220. Hence we need B&amp;B (or DP).</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q58</span> Describe the state space tree for 0/1 knapsack.</p>
+  <p class="a">Level <i>i</i> of the tree decides item <i>i</i>:
+  <ul>
+    <li><b>Left child = include</b> item <i>i</i> &rarr; update profit <code>p = p + p_i</code> and weight
+      <code>w = w + w_i</code>.</li>
+    <li><b>Right child = exclude</b> item <i>i</i> &rarr; profit and weight unchanged.</li>
+    <li>A node is <b>infeasible</b> (dead) when <code>w + w_i &gt; M</code>; a leaf at level <i>n+1</i> is a
+      complete solution.</li>
+  </ul>
+  Items are sorted in <b>decreasing order of p<sub>i</sub>/w<sub>i</sub></b> first, so that the greedy bound is
+  tight early and pruning starts high in the tree.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q59</span> How is the upper bound (bounding function) computed?</p>
+  <p class="a">Use the <b>fractional knapsack relaxation</b>: fill the remaining capacity greedily with the next
+  items by decreasing ratio, allowing a fraction of the first item that does not fit.
+  <pre>ub(x) = profit_so_far + fraction_of_next_item_taken_greedily
+      = p + (M - w) * (p_{i+1} / w_{i+1})        // only when item i+1 does not fit</pre>
+  Because fractions are allowed, this value is always <b>&ge;</b> the best 0/1 solution in that subtree, so it is
+  a valid optimistic bound. (If everything remaining fits, <code>ub</code> = sum of all remaining profits.)</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q60</span> Give the pruning rules.</p>
+  <p class="a">
+  <ul>
+    <li><b>Feasibility prune:</b> if <code>w + w_i &gt; M</code>, the "include" child is killed (cannot fit).</li>
+    <li><b>Bound prune:</b> if <code>ub(x) &lt;= best</code>, the whole subtree at <i>x</i> is killed, since no
+      completion can beat the best solution found so far.</li>
+    <li><b>Update incumbent:</b> whenever a feasible complete solution (leaf) has profit &gt; <code>best</code>,
+      set <code>best</code> to it &mdash; a better incumbent prunes more.</li>
+    <li>With <b>LCBB</b>, use a max-heap on <code>ub</code> so the most promising node is expanded first.</li>
+  </ul></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q61</span> Dry run: w = (2, 3, 4, 5), p = (3, 4, 5, 6), M = 5.</p>
+  <p class="a">Ratios are 1.5, 1.33, 1.25, 1.2 &mdash; already sorted in decreasing order.
+  <table class="tbl-tight">
+    <tr><th>Node</th><th>p, w</th><th>ub</th><th>Action</th></tr>
+    <tr><td>root</td><td>0, 0</td><td>3 + 2&middot;(4/3) = 5.67</td><td>expand</td></tr>
+    <tr><td>1 = include item1</td><td>3, 2</td><td>3 + 3&middot;(4/3) = 7</td><td>expand (best bound)</td></tr>
+    <tr><td>1.1 include 2</td><td>7, 5</td><td>7 (capacity full)</td><td><b>solution 7</b>, best = 7</td></tr>
+    <tr><td>1.2 exclude 2</td><td>3, 2</td><td>3 + 3&middot;(5/4) = 6.75</td><td>6.75 &lt; 7 &rarr; <b>prune</b></td></tr>
+    <tr><td>2 = exclude item1</td><td>0, 0</td><td>4 + 2&middot;(5/4) = 6.5</td><td>6.5 &lt; 7 &rarr; <b>prune</b></td></tr>
+  </table>
+  Optimum = <b>7</b> with items 1 and 2; only 5 nodes were generated instead of 2&#8308; = 16.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q62</span> Why sort the items by p/w ratio before searching?</p>
+  <p class="a">Two reasons: (1) the fractional bound becomes <b>tight quickly</b> because the greedy part of the
+  bound takes the most profitable items first, so bounds are high and pruning is effective near the root;
+  (2) the first DFS path reaches a <b>near-optimal incumbent</b> early, which immediately kills many other
+  subtrees. Sorting costs <i>O(n log n)</i> but usually removes more than that from the search.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q63</span> Complexity of the knapsack branch and bound.</p>
+  <p class="a">Worst case <b><i>O(2<sup>n</sup>)</i></b> nodes, because the state space tree is a binary tree of
+  depth <i>n</i>; each node costs <i>O(n)</i> for the bound, giving <i>O(n&middot;2<sup>n</sup>)</i> in the worst
+  case. In practice the number of expanded nodes is far smaller. Space is <i>O(n)</i> for DFS/LIFO, but can be
+  <i>O(2<sup>n</sup>)</i> for FIFO or LC search because live nodes are stored.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q64</span> Compare the B&amp;B solution of 0/1 knapsack with the DP solution.</p>
+  <p class="a">
+  <table class="tbl-tight">
+    <tr><th>Branch and Bound</th><th>Dynamic Programming</th></tr>
+    <tr><td>Time is output-dependent; <i>O(2<sup>n</sup>)</i> worst case.</td><td><i>O(nM)</i> always &mdash; independent of instance difficulty.</td></tr>
+    <tr><td>Space <i>O(n)</i> (DFS) or <i>O(2<sup>n</sup>)</i>.</td><td>Space <i>O(nM)</i> (two rows with rolling array).</td></tr>
+    <tr><td>No dependence on <i>M</i>; good when profits are arbitrary/real.</td><td>Pseudo-polynomial: useless if <i>M</i> is huge (e.g. 10&#8313;).</td></tr>
+    <tr><td>An exact method, but no "solve all sub-capacities" work.</td><td>Simple, always same time, easy to code.</td></tr>
+  </table></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q65</span> Which search strategy is normally used for knapsack B&amp;B and why?</p>
+  <p class="a"><b>Least-cost (LCBB) with a max-heap on the bound</b> (or plain DFS when memory is limited). LCBB
+  expands the node with the largest <code>ub</code> first, so it reaches a good solution quickly and the incumbent
+  is high &mdash; this maximises pruning. DFS/LIFO is used in exams and in low-memory implementations because it
+  needs only <i>O(n)</i> space, and it is easy to trace by hand.</p>
+</div>
+<h3 class="sec">H. Pattern Matching: Brute Force, Knuth&ndash;Morris&ndash;Pratt, Boyer Moore</h3>
+
+<div class="qa">
+  <p class="q"><span class="num">Q66</span> What is the pattern matching problem? Where is it used?</p>
+  <p class="a">Given a <b>text</b> <i>T[0..n-1]</i> and a <b>pattern</b> <i>P[0..m-1]</i> (usually <i>m &lt;&lt; n</i>),
+  report every index <i>s</i> such that <i>T[s..s+m-1] = P</i> (or just the first one). Applications: search in
+  editors and <code>grep</code>, DNA/protein sequence matching, intrusion detection and antivirus signatures,
+  plagiarism detection, spam filters, web search, plagiarism and compiler token matching.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q67</span> Describe the brute force (naive) algorithm and its complexity.</p>
+  <p class="a">Place the pattern at <i>s = 0, 1, &hellip;, n-m</i>; at each position compare characters
+  left-to-right until a mismatch or a full match.
+  <pre>for (int s = 0; s + m &lt;= n; s++) {
+    int i = 0;
+    while (i &lt; m &amp;&amp; T[s + i] == P[i]) i++;
+    if (i == m) printf("match at %d\n", s);
+}</pre>
+  <b>Worst case <i>O((n-m+1)&middot;m)</i> = <i>O(n&middot;m)</i></b>, best case <i>O(n)</i> (first character
+  usually fails), no preprocessing, no extra memory. Worst case example: <i>T</i> = "aaaaaaaaab",
+  <i>P</i> = "aaab" &mdash; every alignment matches 3 characters then fails.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q68</span> What is the main idea of KMP, and why is it faster than brute force?</p>
+  <p class="a">Brute force forgets everything on a mismatch and shifts by 1, then re-compares characters it has
+  <i>already</i> seen match. KMP <b>remembers</b> how much of the pattern matched: when a mismatch occurs after
+  <i>q</i> matched characters, the last <i>q</i> text characters are known, so we can shift the pattern to the
+  longest <b>proper prefix of the pattern that is also a suffix of those q characters</b>, and continue comparing
+  without ever moving the text pointer backwards. Preprocessing makes the total time <i>O(n+m)</i>.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q69</span> Define the failure function (LPS / prefix function). Compute it for "ababaca".</p>
+  <p class="a"><code>&pi;[i]</code> = length of the <b>longest proper prefix</b> of <i>P[0..i]</i> that is also a
+  <b>suffix</b> of <i>P[0..i]</i>. ("Proper" = shorter than the whole thing; <code>&pi;[0] = 0</code> always.)
+  <table class="tbl-tight">
+    <tr><th>i</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><td>P[i]</td><td>a</td><td>b</td><td>a</td><td>b</td><td>a</td><td>c</td><td>a</td></tr>
+    <tr><td>&pi;[i]</td><td>0</td><td>0</td><td>1</td><td>2</td><td>3</td><td>0</td><td>1</td></tr>
+  </table>
+  Why: at i=4 the prefix "aba" equals the suffix "aba" &rarr; 3. At i=5 the character 'c' matches nothing, so we
+  fall back through &pi; until 0. At i=6 the single 'a' matches &rarr; 1.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q70</span> Write the KMP code (preprocessing + search).</p>
+  <p class="a">
+  <pre>// Step 1: build the failure function, O(m)
+vector&lt;int&gt; buildLPS(const string &amp;P) {
+    int m = P.size();
+    vector&lt;int&gt; lps(m, 0);
+    int len = 0;                       // length of the previous longest prefix-suffix
+    for (int i = 1; i &lt; m; ) {
+        if (P[i] == P[len])            lps[i++] = ++len;   // extend the border
+        else if (len != 0)             len = lps[len - 1]; // fall back, do not move i
+        else                           lps[i++] = 0;       // no border at all
+    }
+    return lps;
+}
+
+// Step 2: search, O(n)  -- note: i never decreases
+vector&lt;int&gt; kmpSearch(const string &amp;T, const string &amp;P) {
+    vector&lt;int&gt; pos; int n = T.size(), m = P.size();
+    if (m == 0 || m &gt; n) return pos;
+    vector&lt;int&gt; lps = buildLPS(P);
+    int i = 0, j = 0;                  // i -> text, j -> pattern
+    while (i &lt; n) {
+        if (T[i] == P[j]) { i++; j++; }
+        if (j == m) { pos.push_back(i - j); j = lps[j - 1]; }   // match found, shift
+        else if (i &lt; n &amp;&amp; T[i] != P[j]) {
+            if (j != 0) j = lps[j - 1];         // reuse what already matched
+            else        i++;                    // nothing matched, move text
+        }
+    }
+    return pos;
+}</pre></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q71</span> Prove/argue that KMP is O(n + m).</p>
+  <p class="a">In the search loop, <code>i</code> is incremented at most <i>n</i> times and is <b>never
+  decremented</b>, so the total number of iterations is <i>O(n)</i>; every <code>j = lps[j-1]</code> step moves
+  <code>j</code> strictly down, and <code>j</code> can only be raised by matching, so the total fallback work is
+  also amortised <i>O(n)</i>. The preprocessing loop behaves the same way on the pattern, so it is
+  <i>O(m)</i>. Total <b><i>O(n + m)</i></b>, space <i>O(m)</i> for the table.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q72</span> Explain the Boyer Moore algorithm and its two heuristics.</p>
+  <p class="a">Boyer Moore compares the pattern with the text <b>from right to left</b> (last character first). At
+  a mismatch it slides the pattern using the larger of two rules:
+  <ul>
+    <li><b>Bad character rule</b>: let the mismatching text character be <i>c</i> at pattern index <i>i</i>.
+      If <i>c</i> occurs in the pattern at index <i>k &lt; i</i>, shift so that occurrence aligns with the text
+      character (shift = <i>i - k</i>); if <i>c</i> does not occur at all, shift past it (shift = <i>i + 1</i>).</li>
+    <li><b>Good suffix rule</b>: the <i>matched</i> suffix before the mismatch is already known to appear in the
+      text, so shift so that the same suffix occurs again earlier in the pattern, or, if it cannot, shift so that
+      the longest prefix of the pattern aligns with a suffix of the matched part.</li>
+  </ul>
+  Take the <b>maximum</b> of the two shifts.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q73</span> Build the bad character table for the pattern "EXAMPLE" and use it once.</p>
+  <p class="a">Store the <b>last index</b> of each character (<code>last[c] = -1</code> if absent):
+  <table class="tbl-tight">
+    <tr><td>E</td><td>X</td><td>A</td><td>M</td><td>P</td><td>L</td></tr>
+    <tr><td>6</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+  </table>
+  In "HERE IS A SIMPLE EXAMPLE" the first alignment at index 0 mismatches at pattern index 6 ('E' vs 'S').
+  <code>last['S'] = -1</code> &rarr; shift = <i>i - last[c]</i> = 6 - (-1) = 7. The pattern jumps 7 places at once,
+  skipping the whole word "HERE IS" &mdash; that is the power of the bad character rule.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q74</span> Explain the good suffix rule with an example.</p>
+  <p class="a">If the last <i>L</i> characters matched and the character before them failed, we look for an earlier
+  occurrence of that same length-<i>L</i> substring inside the pattern. Pattern "ANPANMAN", mismatch after
+  matching "AN": the suffix "AN" occurs earlier at index 0, so the pattern can slide to align that occurrence.
+  If no such occurrence exists, we align the longest prefix of the pattern that is a suffix of the matched part
+  (a border, exactly the KMP idea). The good suffix rule is essential because the bad character rule can shift by
+  only 1 in some cases (e.g. pattern "AAAA..."), and the good suffix rule then shifts much further.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q75</span> Complexity of Boyer Moore.</p>
+  <p class="a">Preprocessing <i>O(m + &sigma;)</i> where <i>&sigma;</i> is the alphabet size (256 for the bad
+  character table, <i>O(m)</i> for the good suffix table). Searching: <b>best case <i>O(n/m)</i></b> (the pattern
+  is checked once per <i>m</i> characters), <b>worst case <i>O(n&middot;m)</i></b> for the plain version, and
+  <b><i>O(n)</i></b> with Galil's rule / the full strong-good-suffix version. On English text it is usually the
+  fastest of the three because most alignments fail on the very last character.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q76</span> Compare the three pattern matching algorithms in a table.</p>
+  <p class="a">
+  <table class="tbl-tight">
+    <tr><th></th><th>Brute force</th><th>KMP</th><th>Boyer Moore</th></tr>
+    <tr><td>Comparison direction</td><td>Left &rarr; right</td><td>Left &rarr; right</td><td>Right &rarr; left</td></tr>
+    <tr><td>Preprocessing</td><td>None</td><td><i>O(m)</i> failure function</td><td><i>O(m+&sigma;)</i> two tables</td></tr>
+    <tr><td>Search time</td><td><i>O(n&middot;m)</i></td><td><b><i>O(n)</i></b></td><td><i>O(n/m)</i> best, <i>O(n&middot;m)</i> worst</td></tr>
+    <tr><td>Total</td><td><i>O(n&middot;m)</i></td><td><b><i>O(n+m)</i></b></td><td><i>O(n&middot;m)</i> worst, sublinear in practice</td></tr>
+    <tr><td>Extra space</td><td><i>O(1)</i></td><td><i>O(m)</i></td><td><i>O(m+&sigma;)</i></td></tr>
+    <tr><td>Text pointer moves back?</td><td>Yes</td><td>No</td><td>Yes (per alignment)</td></tr>
+    <tr><td>Best use</td><td>Short patterns, tiny texts</td><td>Guaranteed linear time, streams</td><td>Long pattern, large alphabet (editors, grep)</td></tr>
+  </table></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q77</span> Is pattern matching a dynamic programming problem? Where does "overlap" appear?</p>
+  <p class="a">Strictly, no &mdash; brute force, KMP and Boyer Moore are <b>preprocessing / automaton</b> techniques,
+  not DP. But the idea of reusing information about <b>overlapping</b> prefixes and suffixes (the failure
+  function and the good-suffix table) is the same spirit as DP: never redo work whose answer is already known.
+  Real DP appears in pattern matching for approximate (fuzzy) matching and regular-expression matching &mdash;
+  the edit-distance table, <i>O(n&middot;m)</i>.</p>
+</div>
+
+<h3 class="sec">I. Huffman Coding and Data Compression</h3>
+
+<div class="qa">
+  <p class="q"><span class="num">Q78</span> What is Huffman coding?</p>
+  <p class="a">A <b>greedy</b>, <b>lossless</b> data-compression technique that assigns <b>variable-length binary
+  codes</b> to characters: frequent characters get short codes, rare characters get long codes. The codes are read
+  from a binary tree built bottom-up by repeatedly merging the two lowest-frequency nodes. It is optimal among
+  all prefix codes &mdash; it gives the minimum expected code length.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q79</span> What is a prefix code and why is it required?</p>
+  <p class="a">A code in which <b>no codeword is a prefix of another codeword</b> (e.g. {0, 10, 11} is fine;
+  {0, 01} is not, since 0 is a prefix of 01). It is required so that decoding is <b>unambiguous without
+  separators</b>: the decoder walks the tree until it reaches a leaf and can never be confused about where a code
+  ends. This is what makes variable-length compression practical.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q80</span> Give the Huffman algorithm step by step.</p>
+  <p class="a">
+  <ul>
+    <li>1. Create one leaf node for each character with its frequency; insert all into a min-heap.</li>
+    <li>2. While more than one node remains: remove the <b>two nodes of smallest frequency</b>, create a new
+      internal node with those two as children and frequency = sum, put it back into the heap.</li>
+    <li>3. The last remaining node is the <b>root</b> of the Huffman tree.</li>
+    <li>4. Assign 0 to every left edge and 1 to every right edge; the code of a character is the path from root to
+      its leaf.</li>
+  </ul></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q81</span> What data structure is used and what is the complexity?</p>
+  <p class="a">A <b>min-heap (priority queue)</b>. There are <i>n-1</i> merges, each doing two extractions and one
+  insertion &rarr; <i>O(log n)</i> each &rarr; total <b><i>O(n log n)</i></b>. Building the heap is <i>O(n)</i>.
+  Space <i>O(n)</i>. (Using a sorted array instead of a heap gives <i>O(n&sup2;)</i> &mdash; a good point to
+  mention.)</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q82</span> Worked example. Frequencies a=45, b=13, c=12, d=16, e=9, f=5. Build the code.</p>
+  <p class="a">
+  <pre>merge f(5)  + e(9)   = 14          nodes: a45 b13 c12 d16 (14)
+merge c(12) + b(13)  = 25          nodes: a45 d16 (14) (25)
+merge (14)  + d(16)  = 30          nodes: a45 (25) (30)
+merge (25)  + (30)   = 55          nodes: a45 (55)
+merge a(45) + (55)   = 100         root</pre>
+  <table class="tbl-tight">
+    <tr><th>char</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th></tr>
+    <tr><td>freq</td><td>45</td><td>13</td><td>12</td><td>16</td><td>9</td><td>5</td></tr>
+    <tr><td>code</td><td>0</td><td>101</td><td>100</td><td>111</td><td>1101</td><td>1100</td></tr>
+    <tr><td>bits</td><td>1</td><td>3</td><td>3</td><td>3</td><td>4</td><td>4</td></tr>
+  </table>
+  Average length = 0.45&middot;1 + 0.13&middot;3 + 0.12&middot;3 + 0.16&middot;3 + 0.09&middot;4 + 0.05&middot;4
+  = <b>2.24 bits/char</b>, versus 3 bits with fixed-length coding &rarr; about <b>25% saving</b>, and versus
+  8-bit ASCII &rarr; about <b>72% saving</b>.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q83</span> Why is Huffman coding optimal?</p>
+  <p class="a">Two greedy facts, proved by <b>exchange arguments</b>:
+  <ul>
+    <li>In an optimal tree the two symbols with the smallest frequencies are <b>siblings at maximum depth</b>.
+      Proof: swap them with the deepest siblings &mdash; the weighted path length never increases.</li>
+    <li>Merging those two symbols into one "super symbol" of combined frequency leaves the rest of the problem
+      <b>unchanged</b>, and any solution to the smaller problem can be expanded into a solution of the original
+      with the same cost.</li>
+  </ul>
+  Therefore the greedy merge is safe at every step, and by induction on <i>n</i> the produced tree is optimal.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q84</span> How much compression do we get? What is the relation to entropy?</p>
+  <p class="a">Expected length with fixed <i>k</i>-symbol alphabet is <i>&lceil;log&#8322;k&rceil;</i> bits
+  (3 bits for 6 letters); Huffman gives <i>L = &Sigma; p<sub>i</sub>&middot;l<sub>i</sub></i>. Shannon's source
+  coding theorem: <b><i>H &le; L &lt; H + 1</i></b>, where
+  <i>H = -&Sigma; p<sub>i</sub>log&#8322;p<sub>i</sub></i> is the entropy. So Huffman is within 1 bit of the
+  theoretical limit; the saving is
+  <code>1 - L/(fixed length)</code>. Compression ratio = original size / compressed size.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q85</span> How is a Huffman-coded file decoded?</p>
+  <p class="a">The decoder walks the same tree bit by bit from the root: 0 &rarr; go left, 1 &rarr; go right; when a
+  leaf is reached, output that character and return to the root. No code needs a terminator because the code is
+  prefix-free. The tree (or the code table) must be stored with the compressed data, since it depends on the file's
+  frequencies &mdash; this overhead is part of the compression cost.</p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">Q86</span> Huffman: DP or greedy? And what are the limits of Huffman compression?</p>
+  <p class="a"><b>Greedy</b> &mdash; it makes a locally optimal merge (the two smallest frequencies) and, thanks to
+  the exchange-argument proof, that choice is globally optimal; there is no table and no overlapping subproblem, so
+  it needs no DP. Limits: it is <b>lossless only</b> and assumes a fixed symbol distribution (needs two passes:
+  one to count, one to encode); it cannot be better than 1 bit per symbol on average; it does not exploit
+  <i>context</i> or repeated substrings (LZ77/LZW, used in ZIP, do), and adaptive Huffman is needed for streaming
+  data. Lossy compression (JPEG, MP3) gives much higher ratios where exact recovery is not required.</p>
+  <div class="tip"><b>Viva tip:</b> the two algorithms people confuse with Huffman's tree are the
+  <b>optimal merge pattern</b> (same min-heap merging, cost = weighted external path length) and the
+  <b>OBST</b> (DP, not greedy). Say clearly: "Huffman = greedy merges, OBST = DP with probabilities."</div>
+</div>
+
+<h3 class="sec">J. Rapid-fire one-liners and formula sheet</h3>
+
+<div class="qa">
+  <p class="q"><span class="num">J1</span> Twenty answers you can give in one breath</p>
+  <p class="a">
+  <ul>
+    <li><b>Optimal substructure</b> = optimal solution uses optimal subsolutions.</li>
+    <li><b>Overlapping subproblems</b> = recursion re-solves the same states; DP caches them.</li>
+    <li><b>Principle of optimality</b> is Bellman's; it is the licence to write a recurrence.</li>
+    <li><b>Catalan number</b> counts parenthesations of a matrix chain; <b>2<sup>n</sup></b> counts knapsack subsets.</li>
+    <li><b>Matrix chain</b>: <i>m[i][j] = min<sub>k</sub>(m[i][k] + m[k+1][j] + p<sub>i-1</sub>p<sub>k</sub>p<sub>j</sub>)</i>, <i>O(n&sup3;)</i>.</li>
+    <li><b>Optimal storage on tapes</b> = sort lengths increasingly (SJF), greedy, <i>O(n log n)</i>.</li>
+    <li><b>Floyd</b>: <i>A<sup>k</sup>[i][j] = min(A<sup>k-1</sup>[i][j], A<sup>k-1</sup>[i][k] + A<sup>k-1</sup>[k][j])</i>, <i>O(n&sup3;)</i>, in place.</li>
+    <li><b>Negative cycle</b> &rarr; some <code>d[i][i] &lt; 0</code> after Floyd.</li>
+    <li><b>Warshall</b> = Floyd with OR/AND, gives transitive closure.</li>
+    <li><b>OBST</b>: <i>c[i][j] = min<sub>r</sub>(c[i][r-1] + c[r+1][j]) + w[i][j]</i>, <i>c[i][i-1] = q<sub>i-1</sub></i>.</li>
+    <li><b>Knuth's optimisation</b> for OBST restricts the root to <i>[r[i][j-1], r[i+1][j]]</i>, giving <i>O(n&sup2;)</i>.</li>
+    <li><b>Branch and bound</b> = state space tree + bounding function + pruning; for optimisation, not just feasibility.</li>
+    <li><b>Backtracking</b> prunes infeasible only; <b>B&amp;B</b> also prunes "cannot beat best".</li>
+    <li><b>LCBB</b> = least cost branch and bound, uses a priority queue on <i>&#265;(x) = g(x) + &#285;(x)</i>.</li>
+    <li><b>Knapsack bound</b> = profit so far + fractional (greedy) value of the remaining capacity.</li>
+    <li><b>Brute force</b> <i>O(nm)</i>; <b>KMP</b> <i>O(n+m)</i>; <b>Boyer Moore</b> best <i>O(n/m)</i>, worst <i>O(nm)</i>.</li>
+    <li><b>Failure function</b> = longest proper prefix that is also a suffix; used to shift without moving <i>i</i>.</li>
+    <li><b>Bad character rule</b> shift = <i>i - last[c]</i> (at least 1); <b>good suffix rule</b> aligns the matched suffix again.</li>
+    <li><b>Huffman</b> = greedy min-heap merging of the two smallest frequencies, prefix code, <i>O(n log n)</i>.</li>
+    <li><b>Entropy bound</b>: <i>H &le; L &lt; H + 1</i>. Prefix-free &rArr; unique decodability.</li>
+  </ul></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">J2</span> Formula sheet (copy this onto your rough sheet)</p>
+  <p class="a">
+  <pre>MATRIX CHAIN
+  m[i][i] = 0
+  m[i][j] = min_{i<=k<j} { m[i][k] + m[k+1][j] + p[i-1]*p[k]*p[j] }
+  fill by increasing length, O(n^3) time, O(n^2) space, s[i][j] = k
+
+OPTIMAL STORAGE ON TAPES
+  MRT = (1/n) * SUM_{r=1..n} (n - r + 1) * l[i_r]      minimize -> sort l increasingly
+  O(n log n)
+
+FLOYD-WARSHALL
+  A^0[i][j] = W[i][j]
+  A^k[i][j] = min( A^{k-1}[i][j], A^{k-1}[i][k] + A^{k-1}[k][j] )
+  k outermost loop, O(n^3) time, O(n^2) space, negative cycle if d[i][i] < 0
+
+OBST
+  w[i][j] = w[i][j-1] + p_j + q_j
+  c[i][j] = min_{i<=r<=j} { c[i][r-1] + c[r+1][j] } + w[i][j]
+  c[i][i-1] = q[i-1],  c[i][i] = p_i + 2*q[i-1] + 2*q[i]   (one key, one dummy on each side)
+  O(n^3) time (O(n^2) with Knuth), O(n^2) space
+
+BRANCH AND BOUND (0/1 KNAPSACK)
+  sort by p_i / w_i decreasing
+  node = (level i, profit p, weight w)
+  include child: if w + w_i <= M
+  ub = p + (M - w) * (p_{i+1} / w_{i+1})      % fractional relaxation
+  prune if ub <= best ; update best at every leaf ; worst O(2^n)
+
+PATTERN MATCHING
+  brute force : O(n*m)
+  KMP         : preprocessing O(m), search O(n), total O(n+m)
+  Boyer Moore : preprocessing O(m + sigma), best O(n/m), worst O(n*m)
+
+HUFFMAN
+  repeat n-1 times: merge the two smallest frequency nodes (min-heap)
+  O(n log n) time, O(n) space, prefix-free codes
+  average length L = SUM p_i * l_i,  H <= L < H + 1</pre></p>
+</div>
+
+<div class="qa">
+  <p class="q"><span class="num">J3</span> Ten questions an examiner asks when the answer above was too short</p>
+  <p class="a">
+  <ul>
+    <li>"Draw the table" &mdash; for matrix chain, Floyd or OBST: draw the <i>n&times;n</i> grid and fill two
+      diagonals by hand. This is the most common request.</li>
+    <li>"What if the pattern is longer than the text?" &rarr; return immediately, no comparison.</li>
+    <li>"What if two items have the same ratio?" &rarr; any tie order is fine, but keep it fixed for repeatability.</li>
+    <li>"Why not use binary search for pattern matching?" &rarr; binary search needs sorted/orderable data; text is
+      not sorted, the pattern is not an element.</li>
+    <li>"Can Floyd detect which vertices are in the negative cycle?" &rarr; run Floyd from a virtual source with
+      0-weight edges to all vertices; vertices with <code>d[i][i] &lt; 0</code> are affected.</li>
+    <li>"Is KMP's failure function the same as the good suffix table?" &rarr; same idea (borders), different table:
+      KMP stores prefix-suffix lengths for prefixes; Boyer Moore stores shifts for suffixes.</li>
+    <li>"Why is Huffman not good for already-compressed data?" &rarr; the byte distribution is nearly uniform, so
+      all codes become ~8 bits and no saving is possible.</li>
+    <li>"What is the difference between best case and average case for Boyer Moore?" &rarr; best <i>O(n/m)</i>,
+      average on natural text close to that; worst <i>O(nm)</i> on adversarial inputs like all 'a's.</li>
+    <li>"Which is better, DP or B&amp;B for knapsack?" &rarr; DP if <i>M</i> is small, B&amp;B if <i>n</i> is small
+      but <i>M</i> is huge.</li>
+    <li>"Can you write the code?" &rarr; answer with the loop structure and the recurrence line; three lines of
+      C++ are enough to show you know it.</li>
+  </ul></p>
+</div>
+
+<p class="footnote">Prepared for the DA&amp;A viva, Unit III &amp; Unit IV. All complexities are stated in the
+standard notation expected in the textbook (Horowitz &amp; Sahni / Cormen et al.). Good luck &mdash; answer with
+structure: definition, recurrence, complexity, example.</p>
+
+</body>
+</html>

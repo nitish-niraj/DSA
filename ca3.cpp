@@ -48,41 +48,41 @@ public:
 };
 
 
-// class GraphList {
-// private:
-//     int vertices;
-//     vector<vector<int>> adjList;  // each index holds a list of neighbors
+class GraphList {
+private:
+    int vertices;
+    vector<vector<int>> adjList;  // each index holds a list of neighbors
 
-// public:
-//     // Constructor: create an empty graph with V vertices
-//     GraphList(int V) {
-//         vertices = V;
-//         adjList.resize(V);  // create V empty lists
-//     }
+public:
+    // Constructor: create an empty graph with V vertices
+    GraphList(int V) {
+        vertices = V;
+        adjList.resize(V);  // create V empty lists
+    }
 
-//     // Add an edge between node u and node v (undirected)
-//     void addEdge(int u, int v) {
-//         adjList[u].push_back(v);  // v is a neighbor of u
-//         adjList[v].push_back(u);  // u is a neighbor of v
-//     }
+    // Add an edge between node u and node v (undirected)
+    void addEdge(int u, int v) {
+        adjList[u].push_back(v);  // v is a neighbor of u
+        adjList[v].push_back(u);  // u is a neighbor of v
+    }
 
-//     // Print all neighbor lists
-//     void display() {
-//         cout << "\n--- Adjacency List ---\n";
-//         for (int i = 0; i < vertices; i++) {
-//             cout << "Node " << i << " -> ";
-//             for (int neighbor : adjList[i]) {
-//                 cout << neighbor << " ";
-//             }
-//             cout << "\n";
-//         }
-//     }
+    // Print all neighbor lists
+    void display() {
+        cout << "\n--- Adjacency List ---\n";
+        for (int i = 0; i < vertices; i++) {
+            cout << "Node " << i << " -> ";
+            for (int neighbor : adjList[i]) {
+                cout << neighbor << " ";
+            }
+            cout << "\n";
+        }
+    }
 
-//     // Get all neighbors of a node
-//     vector<int> getNeighbors(int u) {
-//         return adjList[u];
-//     }
-// };
+    // Get all neighbors of a node
+    vector<int> getNeighbors(int u) {
+        return adjList[u];
+    }
+};
 
 int main() {
     int V = 4;  // 4 nodes: 0, 1, 2, 3
